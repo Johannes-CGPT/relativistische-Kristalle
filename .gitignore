@@ -1,0 +1,27 @@
+# Verlags-PDFs (Copyright bei den Verlagen)
+/Thomas2017.pdf
+/Reichwein2018.pdf
+/Reichwein2020.pdf
+/Reichwein2020a.pdf
+
+# Gutachten und Antworten an die Gutachter
+**/rev_paper_LT.pdf
+**/REV_paper_reichwein.pdf
+**/rev_antwort2.docx
+# Archiv enthaelt u.a. rev_paper_LT.pdf
+*.rar
+
+# Kompilate und Hilfsdateien
+*.exe
+*.aux
+*.log
+*.blg
+*.out
+*.synctex.gz
+.DS_Store
+__MACOSX/
+__pycache__/
+
+# Testausgaben des Loesers (reproduzierbar ueber tests/*.ini)
+Programme/Ruhesystem/tests/*.dat
+Programme/Ruhesystem/tests/test_grad.ini

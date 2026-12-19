@@ -1,0 +1,154 @@
+%merlin.mbs apsrev4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (-1) disabled
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{11}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{http://dx.doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Pukhov}\ and\ \citenamefont {Meyer-ter
+  Vehn}(2002)}]{Pukhov.2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Pukhov}}\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Meyer-ter
+  Vehn}},\ }\href {\doibase 10.1007/s003400200795} {\bibfield  {journal}
+  {\bibinfo  {journal} {Applied Physics B: Lasers and Optics}\ }\textbf
+  {\bibinfo {volume} {74}},\ \bibinfo {pages} {355} (\bibinfo {year}
+  {2002})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Thomas}\ \emph {et~al.}(2017)\citenamefont {Thomas},
+  \citenamefont {G{\"u}nther},\ and\ \citenamefont {Pukhov}}]{Thomas.2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Thomas}}, \bibinfo {author} {\bibfnamefont {M.~M.}\ \bibnamefont
+  {G{\"u}nther}}, \ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Pukhov}},\ }\href {\doibase 10.1063/1.4973322} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physics of Plasmas}\ }\textbf {\bibinfo {volume}
+  {24}},\ \bibinfo {pages} {013101} (\bibinfo {year} {2017})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wigner}(1934)}]{Wigner.1934}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Wigner}},\ }\href {\doibase 10.1103/PhysRev.46.1002} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physical Review}\ }\textbf {\bibinfo {volume} {46}},\
+  \bibinfo {pages} {1002} (\bibinfo {year} {1934})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Landau}\ and\ \citenamefont
+  {Lif{\v{s}}ic}(2009)}]{Landau.2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}}\ and\ \bibinfo {author} {\bibfnamefont {E.~M.}\ \bibnamefont
+  {Lif{\v{s}}ic}},\ }\href@noop {} {\emph {\bibinfo {title} {The classical
+  theory of fields}}},\ \bibinfo {edition} {4th}\ ed.,\ \bibinfo {series}
+  {Course of theoretical physics}, Vol.\ \bibinfo {volume} {/ by L. D. Landau
+  and E. M. Lifshitz ; Vol. 2}\ (\bibinfo  {publisher} {Elsevier},\ \bibinfo
+  {address} {Amsterdam u.a},\ \bibinfo {year} {2009})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Radzvilavi{\v{c}}ius}\ and\ \citenamefont
+  {Anisimovas}(2011)}]{Radzvilavicius.2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Radzvilavi{\v{c}}ius}}\ and\ \bibinfo {author} {\bibfnamefont
+  {E.}~\bibnamefont {Anisimovas}},\ }\href {\doibase
+  10.1088/0953-8984/23/38/385301} {\bibfield  {journal} {\bibinfo  {journal}
+  {Journal of Physics: Condensed Matter}\ }\textbf {\bibinfo {volume} {23}},\
+  \bibinfo {pages} {385301} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Monarkha}\ and\ \citenamefont
+  {Syvokon}(2012)}]{Monarkha.2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.~P.}\ \bibnamefont
+  {Monarkha}}\ and\ \bibinfo {author} {\bibfnamefont {V.~E.}\ \bibnamefont
+  {Syvokon}},\ }\href {\doibase 10.1063/1.4770504} {\bibfield  {journal}
+  {\bibinfo  {journal} {Low Temperature Physics}\ }\textbf {\bibinfo {volume}
+  {38}},\ \bibinfo {pages} {1067} (\bibinfo {year} {2012})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Mora}\ and\ \citenamefont
+  {Antonsen}(1997)}]{Mora.1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Mora}}\ and\ \bibinfo {author} {\bibfnamefont {J.~T.~M.}\ \bibnamefont
+  {Antonsen}},\ }\href {\doibase 10.1063/1.872134} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physics of Plasmas}\ }\textbf {\bibinfo {volume} {4}},\
+  \bibinfo {pages} {217} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rosenzweig}\ \emph {et~al.}(1988)\citenamefont
+  {Rosenzweig}, \citenamefont {Cline}, \citenamefont {Cole}, \citenamefont
+  {Figueroa}, \citenamefont {Gai}, \citenamefont {Konecny}, \citenamefont
+  {Norem}, \citenamefont {Schoessow},\ and\ \citenamefont
+  {Simpson}}]{Rosenzweig.1988}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {Rosenzweig}}, \bibinfo
+  {author} {\bibnamefont {Cline}}, \bibinfo {author} {\bibnamefont {Cole}},
+  \bibinfo {author} {\bibnamefont {Figueroa}}, \bibinfo {author} {\bibnamefont
+  {Gai}}, \bibinfo {author} {\bibnamefont {Konecny}}, \bibinfo {author}
+  {\bibnamefont {Norem}}, \bibinfo {author} {\bibnamefont {Schoessow}}, \ and\
+  \bibinfo {author} {\bibnamefont {Simpson}},\ }\href {\doibase
+  10.1103/PhysRevLett.61.98} {\bibfield  {journal} {\bibinfo  {journal}
+  {Physical review letters}\ }\textbf {\bibinfo {volume} {61}},\ \bibinfo
+  {pages} {98} (\bibinfo {year} {1988})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kong}\ \emph {et~al.}(2003)\citenamefont {Kong},
+  \citenamefont {Partoens},\ and\ \citenamefont {Peeters}}]{Kong.2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Kong}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Partoens}}, \
+  and\ \bibinfo {author} {\bibfnamefont {F.~M.}\ \bibnamefont {Peeters}},\
+  }\href {\doibase 10.1103/PhysRevE.67.021608} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review E}\ }\textbf {\bibinfo {volume} {67}},\ \bibinfo
+  {pages} {795} (\bibinfo {year} {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Koulakov}\ and\ \citenamefont
+  {Shklovskii}(1998)}]{Koulakov.1998}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Koulakov}}\ and\ \bibinfo {author} {\bibfnamefont {B.~I.}\ \bibnamefont
+  {Shklovskii}},\ }\href {\doibase 10.1103/PhysRevB.57.2352} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical Review B}\ }\textbf {\bibinfo
+  {volume} {57}},\ \bibinfo {pages} {2352} (\bibinfo {year}
+  {1998})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Melzer}(2003)}]{Melzer.2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Melzer}},\ }\href {\doibase 10.1103/PhysRevE.67.016411} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical review. E, Statistical, nonlinear,
+  and soft matter physics}\ }\textbf {\bibinfo {volume} {67}},\ \bibinfo
+  {pages} {016411} (\bibinfo {year} {2003})}\BibitemShut {NoStop}%
+\end{thebibliography}%

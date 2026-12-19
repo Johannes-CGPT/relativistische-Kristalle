@@ -1,0 +1,307 @@
+% Draft: history-resolved Lienard-Wiechert interaction for relativistic beam loads
+% Status: working draft for discussion. Cost estimates are order-of-magnitude;
+% the numerical scheme has not been implemented yet.
+\documentclass[pre,twocolumn,showpacs,superscriptaddress,amsmath,amssymb]{revtex4-1}
+\usepackage{graphicx}
+\usepackage{bm}
+
+\newcommand{\rb}{\mathbf{r}}
+\newcommand{\vb}{\mathbf{v}}
+\newcommand{\pb}{\mathbf{p}}
+\newcommand{\nb}{\mathbf{n}}
+\newcommand{\Eb}{\mathbf{E}}
+\newcommand{\Bb}{\mathbf{B}}
+\newcommand{\Fb}{\mathbf{F}}
+\newcommand{\Rb}{\mathbf{R}}
+\newcommand{\bb}{\bm{\beta}}
+\newcommand{\ez}{\hat{\mathbf{e}}_z}
+
+\begin{document}
+
+\title{History-resolved Li\'enard--Wiechert interaction for the dynamics of relativistic electron bunches in plasma wakefields}
+
+\author{[Draft for discussion -- authors to be decided]}
+\affiliation{Institut f\"{u}r Theoretische Physik I, Heinrich-Heine-Universit\"{a}t D\"{u}sseldorf, D-40225 D\"usseldorf, Germany}
+
+\date{\today}
+
+\begin{abstract}
+The inner structure of ultra-cold electron bunches in the bubble and blow-out regimes is determined by the retarded interaction of relativistic point charges. Existing models avoid the particle history, either by a Taylor expansion of the Li\'enard--Wiechert potentials, by assuming coherent acceleration of a slice, or by assuming unaccelerated motion. These assumptions exclude the formation dynamics, finite-temperature effects and radiation. We present a numerical scheme that evaluates the full retarded Li\'enard--Wiechert fields, including the acceleration (radiation) field, from stored particle trajectories. The scheme consists of four elements: (i) storage of each trajectory as a sequence of knots with quintic Hermite interpolation, (ii) a parametrization of the trajectories by the light-cone variable $u=t-z$, in which the retarded-time equation is well conditioned and for collinear motion reduces to the condition of equal $u$, (iii) a safeguarded Newton iteration with a predictor derived from the time derivative of the retarded time, and (iv) an anisotropic tree algorithm that is built in boosted coordinates. We derive the required history length, which grows as $2\gamma^2L$ for a bunch of length $L$, estimate memory and computational cost, and propose analytic test cases, in particular hyperbolic motion, for which the retarded time follows from a quadratic equation.
+\end{abstract}
+
+\pacs{52.38.Kd, 52.65.Rr, 41.60.-m, 02.60.Cb}
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Electron bunches accelerated in the bubble regime of laser-driven or the blow-out regime of beam-driven plasma wakefields can have normalized emittances in the range of $\mu$m\,mrad and below, sub-femtosecond durations and transverse sizes in the $\mu$m range. If the emittance is sufficiently small, the mutual repulsion of the electrons competes with the focusing force of the wakefield, and ordered structures may form, which are of interest for bright and spatially coherent Compton sources \cite{Thomas2017,Reichwein2018,Reichwein2020a,Reichwein2020b}.
+
+The interaction between the electrons is the retarded electromagnetic interaction of relativistic point charges. Its exact evaluation requires the solution of the implicit equation
+\begin{equation}
+t_{\mathrm{ret}}=t-|\rb_i(t)-\rb_j(t_{\mathrm{ret}})|
+\label{eq:tret_def}
+\end{equation}
+for each pair of particles and thus the knowledge of all particle trajectories in the past. All published models avoid this history. In Ref.~\cite{Thomas2017} the retarded potentials were expanded in $v/c$ up to second order, which yields a Darwin-type interaction. In the equilibrium slice model (ESM) \cite{Reichwein2018} all electrons of a 2D slice were assumed to be accelerated coherently with fixed radial positions, so that their trajectories are known analytically. In Refs.~\cite{Reichwein2020a,Reichwein2020b} the electrons were assumed to move uniformly, $\dot{\vb}_i=0$, so that the field of each electron follows from a Lorentz transformation of its Coulomb field.
+
+These assumptions are adequate for static equilibrium structures of cold bunches. They exclude, however, exactly the situations in which the structure is formed or destroyed: injection and early acceleration, transverse oscillations at finite emittance, longitudinal rearrangement and the emission of radiation. In these situations the accelerations of the electrons are not negligible, and the history of the trajectories enters the interaction.
+
+The aim of this work is a numerical scheme that evaluates the full retarded Li\'enard--Wiechert (LW) interaction from stored trajectories with controlled accuracy and acceptable cost. In Sec.~\ref{sec:model} we state the model. In Sec.~\ref{sec:retardation} we analyse the structure of the retarded-time problem and derive the required history length. Section~\ref{sec:lightcone} introduces the light-cone parametrization, which removes the ill-conditioning of Eq.~(\ref{eq:tret_def}) for relativistic particles. In Secs.~\ref{sec:storage}--\ref{sec:tree} we describe the trajectory storage, the retarded-time solver, the time integration and an anisotropic tree algorithm. Analytic test cases are given in Sec.~\ref{sec:validation}, and physical applications are discussed in Sec.~\ref{sec:applications}.
+
+%=====================================================================
+\section{Model}\label{sec:model}
+%=====================================================================
+We normalize time to $\omega_p^{-1}$, length to $k_p^{-1}=c/\omega_p$, momentum to $m_ec$, fields to $m_ec\omega_p/e$ and charge to $e$, as in Refs.~\cite{Reichwein2018,Reichwein2020a}. The interaction strength is then given by
+\begin{equation}
+\Lambda=k_pr_e=\frac{2\pi r_e}{\lambda_{pe}},\qquad r_e=\frac{e^2}{m_ec^2}.
+\label{eq:Lambda}
+\end{equation}
+The equations of motion of $N$ electrons ($q=-1$) are
+\begin{equation}
+\frac{d\pb_i}{dt}=-\Big[\Eb^b(\rb_i,t)+\vb_i\times\Bb^b(\rb_i,t)\Big]-\sum_{j\neq i}\Big[\Eb_{ij}+\vb_i\times\Bb_{ij}\Big],
+\label{eq:eom}
+\end{equation}
+with $\vb_i=\pb_i/\gamma_i$. For the external bubble fields $\Eb^b$, $\Bb^b$ we use the quasi-static model of Ref.~\cite{Kostyukov2004}, but the scheme is independent of this choice; fields from a particle-in-cell simulation can be used as well. The fields of electron $j$ at the position of electron $i$ are the full LW fields \cite{Jackson}
+\begin{align}
+\Eb_{ij}=&-\Lambda\left[\frac{\nb-\bb_j}{\gamma_j^2(1-\nb\cdot\bb_j)^3R^2}\right]_{\mathrm{ret}}\nonumber\\
+&-\Lambda\left[\frac{\nb\times\big((\nb-\bb_j)\times\dot{\bb}_j\big)}{(1-\nb\cdot\bb_j)^3R}\right]_{\mathrm{ret}},\label{eq:LW_E}\\
+\Bb_{ij}=&\ \big[\nb\times\Eb_{ij}\big]_{\mathrm{ret}},\label{eq:LW_B}
+\end{align}
+where $\Rb=\rb_i(t)-\rb_j(t_{\mathrm{ret}})$, $R=|\Rb|$, $\nb=\Rb/R$, and all quantities of particle $j$ are taken at the retarded time (\ref{eq:tret_def}). The minus sign accounts for the negative source charge. The first term in Eq.~(\ref{eq:LW_E}) is the velocity (near) field, the second the acceleration (radiation) field. We neglect the self-force of each electron. If required, it can be included in the Landau--Lifshitz form \cite{Landau} without changing the scheme.
+
+Equations (\ref{eq:eom})--(\ref{eq:LW_B}) form a system of delay differential equations with state-dependent delays. In contrast to the models of Refs.~\cite{Thomas2017,Reichwein2018,Reichwein2020a}, no assumption is made about the trajectories, apart from $|\vb_j|<1$.
+
+%=====================================================================
+\section{Structure of the retardation problem}\label{sec:retardation}
+%=====================================================================
+\subsection{Existence and uniqueness}
+For fixed observer event $(t,\rb_i)$ we define
+\begin{equation}
+f(t')=t-t'-|\rb_i-\rb_j(t')|.
+\label{eq:f}
+\end{equation}
+Its derivative is
+\begin{equation}
+f'(t')=-1+\nb(t')\cdot\vb_j(t')<0,
+\label{eq:fprime}
+\end{equation}
+because $|\vb_j|<1$. Moreover $f(t)=-|\rb_i-\rb_j(t)|<0$ and $f(t')\to+\infty$ for $t'\to-\infty$. Hence $f$ has exactly one root $t_{\mathrm{ret}}<t$, and every interval $[t_a,t_b]$ with $f(t_a)>0>f(t_b)$ brackets it. This property is used below to make the root search robust.
+
+\subsection{History length}
+The required history length is determined by the largest lag $t-t_{\mathrm{ret}}$. For a source and an observer that move with the same velocity $\beta\ez$, at transverse distance $\rho$ and longitudinal offset $s$ (positive if the source is ahead), Eq.~(\ref{eq:tret_def}) becomes quadratic, and the physical root is
+\begin{equation}
+t_{\mathrm{ret}}-t=\gamma^2\Big[\beta s-\sqrt{s^2+\rho^2/\gamma^2}\Big].
+\label{eq:tret_comoving}
+\end{equation}
+The lag is
+\begin{equation}
+t-t_{\mathrm{ret}}\simeq
+\begin{cases}
+\gamma\rho, & s=0,\\
+s/(1+\beta)\simeq s/2, & \rho=0,\ s>0,\\
+\gamma^2(1+\beta)|s|\simeq2\gamma^2|s|, & \rho=0,\ s<0.
+\end{cases}
+\label{eq:lags}
+\end{equation}
+The field of a trailing electron thus reaches a leading electron only after a time $\simeq2\gamma^2|s|$. For a bunch of length $L$ the history must cover
+\begin{equation}
+T_{\mathrm{hist}}\simeq2\gamma^2L .
+\label{eq:Thist}
+\end{equation}
+For $\lambda_{pe}=100\,\mu$m and $\gamma=500$ this is $17$\,ps for $L=10$\,nm and $1.7$\,ns for $L=1\,\mu$m. During this time an electron performs $T_{\mathrm{hist}}/T_\beta$ betatron oscillations, with $T_\beta=2\pi\sqrt{2\gamma}\,\omega_p^{-1}$, i.e., $\approx1.6$ and $\approx160$ oscillations, respectively. Table~\ref{tab:cost} summarizes these numbers.
+
+\subsection{Evolution of the retarded time}
+Differentiating Eq.~(\ref{eq:tret_def}) with respect to the observer time gives
+\begin{equation}
+\frac{dt_{\mathrm{ret}}}{dt}=\frac{1-\nb\cdot\vb_i}{1-\nb\cdot\vb_j}\bigg|_{\mathrm{ret}} .
+\label{eq:dtret}
+\end{equation}
+For a cold bunch, $\vb_i\simeq\vb_j$ and $dt_{\mathrm{ret}}/dt\simeq1$: the retarded times move forward with the observer time, and the retarded time of the previous time step is an excellent starting value. Equation~(\ref{eq:dtret}) provides an even better predictor,
+\begin{equation}
+t_{\mathrm{ret}}^{(0)}(t+\Delta t)=t_{\mathrm{ret}}(t)+\frac{1-\nb\cdot\vb_i}{1-\nb\cdot\vb_j}\,\Delta t .
+\label{eq:predictor}
+\end{equation}
+
+\subsection{Causal horizon and pre-history}\label{sec:prehistory}
+If the simulation starts at $t_0$, all retarded times with $t_{\mathrm{ret}}<t_0$ refer to a part of the trajectories that has not been computed. According to Eq.~(\ref{eq:Thist}), this concerns all pairs with a longitudinal offset $|s|\gtrsim(t-t_0)/(2\gamma^2)$. For these pairs a model of the pre-history is required. Three choices are natural:
+(i) uniform motion with the initial velocity, which reproduces the model of Refs.~\cite{Reichwein2020a,Reichwein2020b} for these pairs;
+(ii) hyperbolic motion with the initial acceleration, for which the retarded time is known analytically [Sec.~\ref{sec:validation}, Eq.~(\ref{eq:hyper_quadratic})];
+(iii) a separate simulation of the injection phase, whose trajectories are prepended to the history.
+The sensitivity of the results to this choice is itself a physically meaningful quantity. It measures how strongly the bunch structure depends on the formation history.
+
+The existence of a causal horizon is a genuine relativistic effect that is absent in all static models: after a time $t-t_0$, a leading electron has felt the field of the trailing electrons only within the distance $(t-t_0)/(2\gamma^2)$ behind it. For $\gamma=500$ and $t-t_0=1$\,ps this distance is $\approx0.6$\,nm.
+
+%=====================================================================
+\section{Light-cone parametrization}\label{sec:lightcone}
+%=====================================================================
+\subsection{Ill-conditioning in laboratory time}
+For a source behind the observer, $\nb\simeq\ez$ and Eq.~(\ref{eq:fprime}) gives $f'\simeq-(1-\beta)\simeq-1/(2\gamma^2)$. An error $\delta f$, e.g., from the interpolation of the trajectory, is therefore amplified to the error $\delta t_{\mathrm{ret}}=\delta f/|f'|\simeq2\gamma^2\delta f$ of the retarded time. For $\gamma=500$ the amplification factor is $5\times10^5$. Newton's method also converges slowly in this situation, because the root lies on a very flat part of $f$.
+
+\subsection{Light-cone variable}
+We parametrize every trajectory by its light-cone variable
+\begin{equation}
+u=t-z,
+\label{eq:u}
+\end{equation}
+which is the variable of the quasi-static approximation and changes slowly along the trajectory of a relativistic electron,
+\begin{equation}
+\frac{du}{dt}=1-v_z\simeq\frac{1}{2\gamma^2}.
+\label{eq:dudt}
+\end{equation}
+With $t_j(u)$ and $\rb_j(u)$ the retarded condition reads $g(u)=0$, where
+\begin{equation}
+g(u)=t-t_j(u)-|\rb_i-\rb_j(u)|.
+\label{eq:g}
+\end{equation}
+Using $dt_j/du=1/(1-v_{z,j})$ and $d\rb_j/du=\vb_j/(1-v_{z,j})$ we find
+\begin{equation}
+g'(u)=-\frac{1-\nb\cdot\vb_j}{1-v_{z,j}} .
+\label{eq:gprime}
+\end{equation}
+For a source behind the observer, $\nb\simeq\ez$, the derivative is $g'\simeq-1$: the problem is perfectly conditioned. For transverse or forward directions $|g'|\gg1$, which is harmless because a large derivative reduces the sensitivity to errors. In general, with a transverse velocity $v_\perp=\beta\theta$ of the source,
+\begin{equation}
+|g'(u)|\ \ge\ \frac{1-|\vb_j|}{1-v_{z,j}}\simeq\frac{1}{1+\gamma^2\theta^2},
+\label{eq:gbound}
+\end{equation}
+so that the conditioning remains good as long as $\gamma\theta\lesssim1$.
+
+\subsection{Collinear motion}
+For a source on the axis behind the observer and equal velocities, the retarded event lies on the same null line $t-z=\mathrm{const}$ as the observer, i.e.,
+\begin{equation}
+u_j(t_{\mathrm{ret}})=u_i(t)\qquad(\rho=0,\ s<0).
+\label{eq:equal_u}
+\end{equation}
+In the light-cone variable the lag of Eq.~(\ref{eq:lags}) is therefore not $2\gamma^2|s|$ but simply the difference of the current $u$ values, $u_j(t)-u_i(t)=|s|$. This explains the large lag in laboratory time: the source needs the time $2\gamma^2|s|$ to move back from $u_j(t)$ to $u_i(t)$ according to Eq.~(\ref{eq:dudt}). For $\rho\neq0$ the retarded $u$ is shifted by $\simeq\rho^2/(2|s|)$ and follows from a few Newton steps.
+
+The light-cone parametrization does not reduce the amount of stored history, because the trajectory oscillates in $u$ with the short period $T_\beta/(2\gamma^2)$. It removes, however, the ill-conditioning and provides an accurate starting value from Eq.~(\ref{eq:equal_u}).
+
+%=====================================================================
+\section{Trajectory storage}\label{sec:storage}
+%=====================================================================
+\subsection{Knots and interpolation}
+Each particle stores its trajectory as a sequence of knots
+\begin{equation}
+\mathcal{K}_j=\big\{(u_k,t_k,\rb_k,\pb_k,\dot{\pb}_k)\big\}_{k=1}^{K_j},
+\label{eq:knots}
+\end{equation}
+which are written during the time integration. Between two knots the trajectory is represented by a Hermite interpolant in $u$. Because the radiation field (\ref{eq:LW_E}) depends on $\dot{\bb}_j$, the interpolant must reproduce the acceleration continuously. We therefore use quintic Hermite interpolation, which matches position, velocity and acceleration at both knots. For a harmonic oscillation with $n_p$ knots per period the interpolation error is bounded by
+\begin{align}
+\frac{|\delta x|}{A}&\le\frac{(2\pi/n_p)^6}{46080}\quad\text{(quintic)},\nonumber\\
+\frac{|\delta x|}{A}&\le\frac{(2\pi/n_p)^4}{384}\quad\text{(cubic)},
+\label{eq:interp_err}
+\end{align}
+where $A$ is the amplitude. For $n_p=16$ the quintic error is $\approx8\times10^{-8}$, compared with $\approx6\times10^{-5}$ for cubic interpolation. Knots are placed adaptively: a new knot is written whenever the predicted interpolation error exceeds a tolerance, or at least after a fixed fraction of the betatron period.
+
+\subsection{Pruning}
+Knots older than the earliest retarded time of all pairs can be deleted. With the predictor (\ref{eq:predictor}) the earliest retarded time is known at each step, and the history is stored in a ring buffer whose length adapts to $T_{\mathrm{hist}}$ of Eq.~(\ref{eq:Thist}).
+
+\subsection{Envelope compression}
+For a long history the memory is dominated by the betatron oscillations. In a nearly harmonic focusing field the transverse motion can be written as $x(t)=\mathcal{A}(t)\cos\phi(t)$ with a slowly varying amplitude $\mathcal{A}$ and phase velocity $\dot\phi\simeq\omega_\beta(t)$. Storing $\mathcal{A}$ and $\phi-\int\omega_\beta\,dt$ instead of $x$ reduces the number of knots from $\propto T_{\mathrm{hist}}/T_\beta$ to $\propto T_{\mathrm{hist}}/T_{\mathrm{slow}}$, where $T_{\mathrm{slow}}$ is the time scale of the interaction-induced modulation. This compression is exact for the external harmonic part and controlled by the tolerance for the interaction part.
+
+\begin{table}[t]
+\caption{History length $T_{\mathrm{hist}}=2\gamma^2L$, number of betatron periods within $T_{\mathrm{hist}}$, number of knots per particle (16 knots per period, at least 16) and memory without envelope compression (7 double-precision numbers per knot). $\lambda_{pe}=100\,\mu$m.}
+\label{tab:cost}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+$\gamma$, $L$ & $T_{\mathrm{hist}}$ & periods & knots & $N=10^4$ & $N=10^5$\\
+\hline
+100, 10\,nm & 0.67\,ps & 0.14 & 16 & 9\,MB & 90\,MB\\
+100, 1\,$\mu$m & 67\,ps & 14 & 230 & 0.13\,GB & 1.3\,GB\\
+500, 10\,nm & 17\,ps & 1.6 & 25 & 14\,MB & 0.14\,GB\\
+500, 1\,$\mu$m & 1.7\,ns & 160 & 2500 & 1.4\,GB & 14\,GB\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%=====================================================================
+\section{Retarded-time solver}\label{sec:solver}
+%=====================================================================
+For each pair $(i,j)$ the solver proceeds as follows.
+\begin{enumerate}
+\item \emph{Predictor.} Start from $u^{(0)}$, obtained from the predictor (\ref{eq:predictor}) of the previous step or, for a new pair, from Eq.~(\ref{eq:equal_u}).
+\item \emph{Bracketing.} Locate the knot interval that contains $u^{(0)}$. Because $g$ is monotonic, the sign of $g$ at the knots determines the bracketing interval by a short local search.
+\item \emph{Safeguarded Newton.} Iterate $u^{(n+1)}=u^{(n)}-g(u^{(n)})/g'(u^{(n)})$ with Eq.~(\ref{eq:gprime}). If an iterate leaves the bracket, a bisection step is used instead.
+\item \emph{Termination.} Stop if $|g|<\varepsilon_t$; with the predictor this is typically reached after one or two iterations.
+\item \emph{Pre-history.} If $u$ lies before the first knot, use the pre-history model of Sec.~\ref{sec:prehistory}.
+\end{enumerate}
+The cost per pair is dominated by the evaluation of the quintic interpolant and is of the order of a few hundred floating-point operations.
+
+%=====================================================================
+\section{Time integration}\label{sec:integration}
+%=====================================================================
+The interaction in Eq.~(\ref{eq:eom}) depends only on the past. The system is therefore explicit in time: at step $n$ the fields are evaluated from the stored history up to $t_n$, the particles are advanced, and the new knots are appended. The retarded times of close transverse neighbours lag by only $\gamma\rho$ [Eq.~(\ref{eq:lags})], which may be shorter than the time step. In this case the required part of the trajectory lies within the current step and is obtained from the Hermite extrapolation of the last knot, which is consistent to the order of the integrator.
+
+For the particle push we propose the Boris scheme for the external fields combined with a fourth-order Runge--Kutta or a symplectic integrator for the interaction. The time step must resolve the betatron period and the fastest relative motion of neighbours. A safe choice is $\Delta t\le T_\beta/50$.
+
+%=====================================================================
+\section{Many particles: anisotropic tree algorithm}\label{sec:tree}
+%=====================================================================
+The direct summation costs $\mathcal{O}(N^2)$ root searches per step. For $N=10^4$ this corresponds to $10^8$ pairs and is feasible on a single GPU within a fraction of a second per step. For larger $N$ a tree algorithm of Barnes--Hut type \cite{Barnes1986} can be used, with two modifications.
+
+\emph{Boosted geometry.} The near field of a relativistic charge is contracted along the direction of motion. A cell that appears compact in the laboratory frame can therefore be extended in terms of the field structure. We build the tree in the coordinates $(x,y,\gamma_0(z-\beta_0t))$, in which the near field of a charge moving with $\gamma_0$ is isotropic, and apply the opening criterion $\ell/D<\vartheta$ to the cell size $\ell$ and distance $D$ in these coordinates.
+
+\emph{Retarded cells.} For a cell $C$ the retarded time is computed once for its centre of charge, $t_{\mathrm{ret},C}$. The retarded times of the member particles follow to first order from
+\begin{equation}
+t_{\mathrm{ret},j}\simeq t_{\mathrm{ret},C}+\frac{\nb\cdot(\rb_j-\rb_C)}{1-\nb\cdot\vb_C}\bigg|_{t_{\mathrm{ret},C}},
+\label{eq:cell_tret}
+\end{equation}
+and the multipole moments of the cell are evaluated at these retarded positions. The error of this approximation is of second order in $\ell/D$.
+
+%=====================================================================
+\section{Validation}\label{sec:validation}
+%=====================================================================
+\subsection{Uniform motion}
+For particles with constant equal velocity the retarded time is given exactly by Eq.~(\ref{eq:tret_comoving}), and the fields reduce to the Lorentz-transformed Coulomb field used in Ref.~\cite{Reichwein2020a}. This tests the solver in the most ill-conditioned configuration, a source directly behind the observer.
+
+\subsection{Hyperbolic motion}
+A charge in a constant field $E$ moves hyperbolically with proper acceleration $a=E$. Starting at rest at the origin, its trajectory is
+\begin{equation}
+t_s(\tau)=\frac{\sinh a\tau}{a},\qquad z_s(\tau)=\frac{\cosh a\tau-1}{a}.
+\label{eq:hyperbolic}
+\end{equation}
+For an observer event $(T,\rho,Z)$ the retarded condition $(T-t_s)^2=\rho^2+(Z-z_s)^2$ becomes, with $w=e^{a\tau}$ and $\tilde Z=Z+1/a$, the quadratic equation
+\begin{equation}
+(\tilde Z-T)\,w^2+a\Big(T^2-\tilde Z^2-\rho^2-\frac{1}{a^2}\Big)\,w+(\tilde Z+T)=0 .
+\label{eq:hyper_quadratic}
+\end{equation}
+This follows from $(w-w^{-1})^2-(w+w^{-1})^2=-4$, which removes all terms quadratic in $w$ and $w^{-1}$ except those shown. The physical root is the positive root with $t_s<T$. Together with Eq.~(\ref{eq:LW_E}) this gives the exact field of a uniformly accelerated charge \cite{Born1909}, including the radiation term, and thus tests the acceleration field and the quintic interpolation. We have checked Eq.~(\ref{eq:hyper_quadratic}) against a direct numerical root search to machine precision.
+
+\subsection{Conservation laws}
+For a system of interacting electrons in static external fields, the total energy of the particles and the electromagnetic field is conserved. Since the field energy is not represented explicitly, we propose to monitor the work done by the interaction forces and compare it with the change of the interaction energy plus the radiated energy, which follows from the Larmor--Li\'enard formula. This test is sensitive to errors in the retarded times.
+
+\subsection{Static limit}
+For a cold bunch in a quasi-static bubble, the dynamic simulation should relax to the equilibrium structures of the ESM \cite{Reichwein2018} and of Ref.~\cite{Reichwein2020a} in the corresponding limits. Deviations quantify the effects of acceleration and history that are neglected there.
+
+%=====================================================================
+\section{Physical applications}\label{sec:applications}
+%=====================================================================
+The history-resolved scheme opens several questions that are not accessible to static models:
+\begin{enumerate}
+\item \emph{Formation dynamics.} Does an ordered structure form during injection and early acceleration, and on which time scale? Because longitudinal relaxation is much slower than transverse relaxation, the longitudinal structure may be frozen in a non-equilibrium state.
+\item \emph{Causal horizon.} The interaction between longitudinally separated electrons is switched on only after the time $2\gamma^2|s|$ (Sec.~\ref{sec:prehistory}). The consequences for the longitudinal structure can be studied directly.
+\item \emph{Finite temperature.} Finite emittance corresponds to thermal motion of the electrons. The scheme allows dynamic simulations over many betatron periods, and thus a determination of melting thresholds instead of static deformations.
+\item \emph{Radiation.} The acceleration field in Eq.~(\ref{eq:LW_E}) contains the coherent betatron radiation of the bunch. A structured bunch should show a modified coherent form factor, which is a possible experimental signature.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+We have proposed a numerical scheme for the full retarded Li\'enard--Wiechert interaction in relativistic electron bunches. The retarded-time problem has a unique root and a history length of $2\gamma^2L$. In laboratory time it is ill-conditioned by a factor $2\gamma^2$ for longitudinally separated pairs, and this ill-conditioning is removed by a parametrization of the trajectories by the light-cone variable $u=t-z$. Quintic Hermite interpolation provides positions, velocities and accelerations with controlled accuracy, a predictor derived from $dt_{\mathrm{ret}}/dt$ reduces the root search to one or two Newton steps, and an anisotropic tree algorithm in boosted coordinates extends the scheme to large particle numbers. For bunches of nm length and up to $10^5$ particles the memory requirement is moderate; for $\mu$m-long bunches at high energies envelope compression of the betatron motion is required. Analytic test cases, in particular the quadratic equation (\ref{eq:hyper_quadratic}) for hyperbolic motion, allow a rigorous validation. The next step is an implementation and its application to the formation of structures during injection and acceleration.
+
+\begin{acknowledgments}
+[To be added.]
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Thomas2017} J. Thomas, M. M. G\"unther, and A. Pukhov, Phys. Plasmas \textbf{24}, 013101 (2017).
+\bibitem{Reichwein2018} L. Reichwein, J. Thomas, and A. Pukhov, Phys. Rev. E \textbf{98}, 013201 (2018).
+\bibitem{Reichwein2020a} L. Reichwein, J. Thomas, and A. Pukhov, Laser Part. Beams \textbf{38}, 121 (2020).
+\bibitem{Reichwein2020b} L. Reichwein, J. Thomas, and A. Pukhov, Laser Part. Beams \textbf{38}, 176 (2020).
+\bibitem{Kostyukov2004} I. Kostyukov, A. Pukhov, and S. Kiselev, Phys. Plasmas \textbf{11}, 5256 (2004).
+\bibitem{Jackson} J. D. Jackson, \textit{Classical Electrodynamics}, 3rd ed. (Wiley, New York, 1999), Ch.~14.
+\bibitem{Landau} L. D. Landau and E. M. Lifshitz, \textit{The Classical Theory of Fields} (Pergamon, Oxford, 1975), \S 76.
+\bibitem{Barnes1986} J. Barnes and P. Hut, Nature \textbf{324}, 446 (1986).
+\bibitem{Born1909} M. Born, Ann. Phys. (Leipzig) \textbf{30}, 1 (1909).
+\end{thebibliography}
+
+\end{document}

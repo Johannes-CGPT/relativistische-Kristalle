@@ -1,0 +1,173 @@
+\documentclass[reprint,aps,showpacs]{revtex4-1}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\begin{document}
+\newcommand{\jb}{\textbf{j} }
+\newcommand{\rb}{\textbf{r} }
+\newcommand{\pb}{\textbf{p} }
+\newcommand{\vb}{\textbf{v} }
+\newcommand{\Ab}{\textbf{A} }
+\newcommand{\Bb}{\textbf{B} }
+\newcommand{\Eb}{\textbf{E} }
+\newcommand{\Pb}{\textbf{P} }
+\newcommand{\VEC}[3]{\ensuremath{\begin{pmatrix} #1\\ #2\\ #3\end{pmatrix}}}
+\newcommand{\multiX}{\mathbf{X}}
+\newcommand{\multiV}{\mathbf{V}}
+\newcommand{\multiPi}{\mathbf{\Pi}}
+
+\title{2D structures of electron bunches in relativistic plasma cavities}
+\author{Lars Reichwein}
+\email{lars.reichwein@hhu.de}
+\author{Johannes Thomas}
+\author{Alexander Pukhov}
+\affiliation{Institut f\"{u}r Theoretische Physik I, Heinrich-Heine-Universit\"{a}t D\"{u}sseldorf, D-40225 D\"usseldorf, Germany}
+
+\date{\today}
+\begin{abstract}
+In a recent publication by Thomas et al. [POP 24, 013101 (2017)], the equilibrium structure of relativistic electron beams in the bubble regime was examined in a quasi-static interaction model. Here, the Li\'{e}nard Wiechert potentials were approximated up to second order in $v/c$ to ignore radiation effects. It could be shown that the equilibrium corresponds to a spatially symmetric beam structure of hexagonal lattices in a 2D model and filaments in a 3D model.
+
+In this work, we use a different method to calculate the mutual electron interaction in a quasi-static bubble model. We assume that the beam load is already in equilibrium so that the implicit expression for the retarded time can be solved numerically without the need to store all former particle positions. With this approach we still neglect radiation effects and avoid an approximation of the Li\'{e}nard Wiechert potentials, so that retardation effects are modeled with higher precision. We observe similar hexagonal lattice structures with inter-particle distances about one fifth of the size of those found in [POP 24, 013101 (2017)]. We also calculate the number of topological defects and find that our new approach results in a higher number of defects.
+\end{abstract}
+
+\pacs{52.27.Lw, 52.38.Kd, 52.75.Di}
+\maketitle
+\section{Introduction}
+Present-days plasma based electron acceleration methods \cite{Kostyukov.2015} are known for their high field gradients (in the order of 100 GV/m) and their practicability. In the field of laser-driven plasma wakefield acceleration \cite{Esarey.2009}, an especially efficient method is known as the bubble regime of laser-plasma wakefields \cite{Pukhov.2004}. Here, a highly intense laser pulse expels all background plasma electrons from the first half of the plasma wave, so that an electronic cavity ("bubble") is formed. Inside the bubble a nearly harmonic potential accelerates trapped electrons to high energies and focuses them to the axis. Here they form a dense electron beam, the so called beam load.
+
+In recent experiments it has been shown that these beams are ultra-cold, so that their normalized relativistic emittances is in the bulk of 0.1-1 mm rad. Since the sizes of such an electronic structure usually is in the $\mu$m range, the mean density can be considered to be as high as the critical plasma density \cite{Hidding.2012, Kneip.2012, Schnell.2012, Weingartner.2012, Chen.2014}. For such beam loads Thomas et al. \cite{Thomas.2017} calculated the 2D and 3D equilibrium distributions in a quasi-static bubble model. The interaction has been described in terms of a Hamiltonian theory,  including a relativistic generalization of interaction fields. It could be shown that this generalization has no influence on 2D problems, while the 3D equilibrium distribution shows a completely new spatial symmetry. Technically, the generalization is achieved by a Taylor series of the retarded Li\'{e}nard Wiechert potentials in terms of $v/c$. The series is cut after the second order because retardation effects during the interaction of charged particles become small either if the particles move much slower than the speed of light, or if they are close. The comparative value for the second case is the distance traveled by light in the time gap between the retarded time and actual time. At this level of precision, radiation effects do not have to be considered.
+
+In our current work we describe the 2D electron interaction inside a beam load in a quasi-static bubble model with full Li\'{e}nard Wiechert potentials but approximated retarded times. We present a theory that allows us to calculate the retarded times without knowledge of the particles' history, so that time efficient simulations are possible. After a comparison of our simulations with those from \cite{Thomas.2017}, we further discuss topological effects in the symmetry of 2D electron equilibrium distributions.
+
+
+\section{The mathematical model}
+In this section we derive the Hamiltonian for a system of interacting charges in external potentials. Afterwards we discuss our numerical method to minimize this Hamiltonian and thus to find the equilibrium distribution of interacting electrons inside a beam load.
+
+The basis for our mathematical model are the retarded Li\'{e}nard Wiechert potentials $\varphi_{LW}$, $\Ab_{LW}$ which originate from point-like particles $i$ with charge $q_i$, position $\rb_i$ and velocity $\vb_i$ at retarded time $t_i$ and are measured at time $t$ and position $\rb$
+\begin{eqnarray}
+\varphi_{LW}=\sum_{i=1}^n\frac{q_i}{|\rb(t)-\rb_i(t_i)|-\vb_i(t_i)\cdot [\rb(t)-\rb_i(t_i)]},\\
+\Ab_{LW}=\sum_{i=1}^n\frac{q_i\vb_i(t_i)}{|\rb(t)-\rb_i(t_i)|-\vb_i(t_i)\cdot [\rb(t)-\rb_i(t_i)]}.
+\end{eqnarray}
+In this form, all variables are normalized to the inverse plasma frequency $\omega_p^{-1}=\sqrt{4\pi e^2 n_e/m_e}^{-1}$, to the inverse plasma wave number $k_p^{-1}=c/\omega_p$, to the speed of light $c$, to the charge $e$ and to the electron mass $m_e$.
+
+We restrict our analysis to a two dimensional case, where a distribution of electrons is located on a circular disk inside the bubble, such that $\xi=z-V_0t$ is the same for all electrons (Fig.~\ref{fig:distribution}).
+\begin{figure}
+	\includegraphics[scale=.55]{overview_3d.pdf}
+	\caption{\label{fig:distribution}Schematic depiction of the random distribution on a circular disk inside the bubble.}
+\end{figure}
+Here, $z$ is the propagation direction of the bubble, $V_0$ is its velocity and $\xi$ is the particles' position inside the bubble in the quasi-static model of \cite{Golovanov.2017}. In this case, the acceleration in the direction of propagation is just due to the external electric field $E_z=\partial\Psi/\partial\xi$, where $\Psi=\varphi-A_z=(x_i^2+y_i^2+\xi_i^2)/8$ is the wakefield potential in a homogeneous plasma near the bubble center. We assume that the ensemble of electrons is already in equilibrium, such that $\dot{x}_i=\dot{y}_i=0$ for all electrons. Furthermore, we assume the energy of our electrons to be much larger than their rest mass, so that relativistic effects are important.
+
+The electronic system moves like a solid body, so that all electrons have the same  kinetic  momentum $p_z\gg \gamma_0=1/\sqrt{1-V_0^2}$ and the same $\xi=\xi_0 + \epsilon_0 (t-t_0)$. With $\epsilon_0 = 1/(2\gamma_0^2)$ we obtain the second order solution of the equations of motion
+\begin{equation}
+p_z = p_0 - \frac{\xi_0}{2}(t-t_0) - \frac{\epsilon_0}{4}(t-t_0)^2,~z = z_0 + \int_{t_0}^t\frac{p_z}{\gamma}dt'.
+\end{equation}
+for boundary conditions $t_0=0$, $z(t_0)=\xi(t_0)=\xi_0$ and  $p_z(t_0)=p_0$, so that our approximations result in implicit expressions for the positions and velocities of our electrons:
+\begin{eqnarray}
+\rb_i(t)=\begin{pmatrix}
+x_{i,0} \\ 
+y_{i,0} \\ 
+\xi_0 + \int_0^t v_{z}dt'
+\end{pmatrix}, ~&&
+\vb(t)=\frac{p_{z}}{\gamma}\hat{e}_z.
+\end{eqnarray}
+In general, the retardation of time is given by $t_{ret}=t-|\rb_i(t)-\rb_j(t_{ret})|$, but for $t=t_0=0$ the retarded time of the $j$-th particle, seen by the $i$-th particle is
+\begin{eqnarray}
+t_j&=&-|\rb_i(t)-\rb_j(t_j)|\notag\\
+&=&-\sqrt{\Delta x_{ij}^2+\Delta y_{ij}^2+\left(\int_0^{t_j}v_{z}dt\right)^2},
+\end{eqnarray}
+where $\Delta x_{ij}$ and $\Delta y_{ij}$ describe the distance of particle $i$ at time $t$ to particle $j$ at time $t_j$ in $x$- or $y$-direction, respectively. 
+
+Since we assume that the ensemble of electrons is already in equilibrium, the particle positions are known analytically. However, the retarded times $t_j$ still need to be computed numerically. In principal, this can be done to any order of precision, as long as a convergent algorithm is used. To reduce computation time, we calculate some discretized $t_{j,k}$ and interpolate all possible $t_j$ with those sampling points. 
+
+With all these assumptions and simplifications the retarded Li\'{e}nard Wiechert potentials, created by the $j$-th particle and seen by the $i$-th particle at time $t$ are
+
+\begin{eqnarray}
+\varphi_{ij}&=&\frac{q_j\gamma_{j}}{-\gamma_{j}t_{j}+p_{zj}\int_0^{t_{j}}v_{z}dt},\\
+\Ab_{ij}&=&\frac{q_j p_{zj}}{-\gamma_{j}t_{j}+p_{zj}\int_0^{t_{j}}v_{z}dt}\hat{e}_z.
+\end{eqnarray}
+From now on we will use the index $j$ to indicate that we are using a variable that is given at the retarded time $t_j$ and  index $i$ when dealing with the laboratory time $t=0$. Then, the corresponding $n$-particle system Lagrangian is
+\begin{eqnarray}
+L=&\sum_{i=1}^n\left[-\frac{1}{\gamma_i}+q_i\vb_i\cdot\Ab(\rb_i)-q_i\varphi(\rb_i)\right]\notag
+\\&+\sum_{i>j}[q_i\vb_i\cdot\Ab_{ij}-q_i\varphi_{ij}].
+\end{eqnarray}
+Here, the first term in brackets is the Lagrangian of a free particle, while the second and third term describe the coupling of the $i$-th electron to the external potential. The last sum incorporates the retarded electron-electron interaction. Since  all electrons move in one direction and have the same energy, the Lagrangian simplifies to
+\begin{eqnarray}
+L\approx&\sum_{i=1}^n\left[-\frac{1}{\gamma_i}+q_i\vb_i\cdot\Ab(\rb_i)-q_i\varphi(\rb_i)\right]\notag
+\\&-\sum_{i>j}\left(1-\frac{p_{iz}p_{jz}}{\gamma_i\gamma_j}\right)q_i\varphi_{ij}.
+\end{eqnarray}
+To get to the Hamiltonian we need to calculate the canonical momentum of each particle $\pi_i$, which is - in principle - the strict derivative of the Lagrangian with respect to the velocity $\vb_i$. Instead we will, analogous to the calculation by Landau-Lifshitz \cite{Landau.2009}, consider the term describing the interaction as perturbation. Then
+\begin{eqnarray}
+	\pi_i=\frac{\partial L}{\partial \vb_i}\equiv \pb_i+q_i\Ab(\rb_i),~&& \vb_i=\frac{\pi_i-q_i\Ab(\rb_i)}{\gamma_i}
+\end{eqnarray}
+and we only have to change the signs of the interaction parts. Furthermore, we perform a canonical transformation to the co-moving frame, described by the coordinate $\xi$. Then
+\begin{equation}
+H=\sum_{i=1}^n\left[\gamma_i +q_i\Psi(\rb_i) -p_{iz} +\sum_{i>j}\left(1-\frac{p_{iz}p_{jz}}{\gamma_i\gamma_j}q_i\varphi_{ij}\right)\right].
+\end{equation}
+In the following, we shift the particles' positions to minimize the energy of the system. We seek a distribution $\multiX_0=(x_{1,0},y_{1,0},\dots,x_{n,0},y_{n,0})$, such that the gradient of the Hamiltonian at this position $(\nabla_\multiX H)[\multiX_0]$ vanishes. Due to our quasi-static approximation, the condition $(\nabla_\multiX H)[\multiX_0]=0$ can be written for the $i$-th electron and fixed $\xi$ as
+\begin{eqnarray}
+0=&-\frac{1}{4}\binom{x_{i0}}{y_{i0}}-\sum_{j\neq i}\left(1-\frac{p_{iz}p_{jz}}{\gamma_i\gamma_j}\right)\nabla_{i\perp}\varphi_{ij}\notag\\
+&+\sum_{j\neq i}\varphi_{ij}\frac{p_{iz}}{\gamma_i}\frac{\partial}{\partial p_{jz}}\frac{p_{jz}}{\gamma_j}\frac{\partial p_{jz}}{\partial t_j}\nabla_{i\perp}t_{j},
+\end{eqnarray}
+where $\nabla_{i\bot}=\hat{e}_x\partial_{x_i} +\hat{e}_y\partial_{y_i}$. A solution of these equations is a local minimum of the system's energy. For minimization we use the steepest descent method
+\begin{equation}
+\multiX^{k+1}=\multiX^k-\nabla_k H\cdot \Delta t, 
+\end{equation}
+where $\multiX^k=(\rb_1^k,\dots,\rb_n^k)$ is the vector containing the positions of all electrons on the disk at time step $k$ and $\Delta t$ is an appropriately  chosen step size. As previously discussed, we calculate $t_j$ numerically. The degree of discretization can be chosen freely, but for acceptable simulation times we choose steps of size $10^{-5}$. Finer steps yield only marginally deviating results.
+
+\section{The 2D equilibrium state}
+For our simulations we distribute 500 electrons randomly on a circular disk with fixed $\xi$ coordinate (see Fig. \ref{fig:distribution}) inside the bubble. We see, analogous to \cite{Thomas.2017}, hexagonal lattices as spatial equilibrium distribution (Fig.~\ref{fig:final}).
+\begin{figure}
+\includegraphics[scale=.55]{p250.pdf}
+\caption{\label{fig:final}Final distribution of a simulation with a momentum of $p=500$ MeV/c and $n=500$ electrons.}
+\end{figure}
+In our simulations we varied the electron momenta between 100 MeV/c and 4000 MeV/c. We observe a decrease in the mean particle distance $\Delta r$ with increasing momentum, which scales like
+\begin{equation}
+\Delta r\propto p^{-1.66},
+\end{equation}
+as can be seen from the fit in Fig. \ref{fig:momenta}. Here, $\Delta r$ is the average distance between in the nearest neighbors in the lattice given by a Delaunay triangulation \cite{Radzvilavicius.2011}. 
+\begin{figure}
+\includegraphics[scale=.2]{avgD_impulse.pdf}
+\caption{\label{fig:momenta}Dependence of the mean particle distance for different momenta and constant number of electrons.}
+\end{figure}
+For an increasing number of electrons we also observe a decreasing trend for the mean distance between particles,
+\begin{equation}
+	\Delta r\propto n^{-0.13}.
+\end{equation}
+The corresponding fit in Fig.~\ref{fig:particles} shows an excellent correspondence.
+\begin{figure}
+	\includegraphics[scale=.2]{avgD_teilchenzahl.pdf}
+	\caption{\label{fig:particles}Dependence of the mean particle distance for a different number of electrons and constant momentum.}
+\end{figure}
+
+Due to the confinement of the electrons in the harmonic potential and their endeavor to repel each other a high amount of stress onto the lattice structure is produced. In order to reduce this stress, topological defects can arise. A topological defect is a deviation in the number of nearest neighbors from the reference value. We find these with a Delaunay triangulation again \cite{Radzvilavicius.2011}, that gives us the topological charge $Q_{top}$ of each electron:
+\begin{equation}
+Q_{top}=\tilde{Q}-Q_{nn}.
+\end{equation}
+Here $\tilde{Q}$ is the reference value (in the case of our ideally hexagonal lattice $\tilde{Q}=6$) and $Q_{nn}$  is the actual number of nearest neighbors. A topological defect exists if $Q_{top}\neq 0$.
+\begin{figure}
+\includegraphics[scale=.55]{topLadungBi_500.pdf}
+\caption{\label{fig:defects}Topological defects in a lattice consisting of 500 electrons. Marked in red are electrons with a topological charge of $-1$, marked in blue are particles with charge $+1$.}
+\end{figure}
+Especially eye-catching is the formation of defect chains (alternating red and blue dots in Fig.~\ref{fig:defects}): electrons with only five nearest neighbors hold at least one neighbor that holds seven nearest neighbors of its own, etc. 
+The increase of topological defects with increasing momentum is i.a.~explained by the limited resolution of the numerical procedure.
+
+
+Regarding the density of our 2D distribution we expect that the number of particles grows quadratically with the radius of the distribution for a constant density. However, we can see that there is a higher electron density in the middle of the distribution, which declines towards the edge. Differences between the density gradients for different momenta or number of electrons, respectively, are negligible (see Fig.~\ref{fig:momentum_multi}).
+\begin{figure}
+\includegraphics[scale=.2]{vgl_counter_impulse.pdf}
+\caption{\label{fig:momentum_multi}Depiction of the number of electrons in dependence of the observed radius of the final distribution for different momenta. The dashed line depicts the reference curve of a constant surface density.}
+\end{figure}
+
+Different to \cite{Thomas.2017}, where mean inter-particle distances in the range of $\Delta r = 1$ nm were observed for $p=270$ MeV/c and $n=4000$ electrons, our current approach predicts an average distance of $\Delta r = 0.18$ nm.
+This result is about one fifth of the former one. This can either be explained by the limited numerical resolution (up until a certain threshold the mean distance increases for finer resolutions, however less than one order of magnitude), or by the limitation of the old model to a precision of $1/c^2$. 
+
+Since we were able to calculate $t_j$ with higher accuracy, we incorporate more of the retardation effects and therefore observe more deviations from a perfect hexagonal lattice than in \cite{Thomas.2017}, i.e.~ more topological defects arise.
+
+\section{Conclusion}
+We have developed a new bubble model including mutual electron interaction in order to describe the structure of a trapped electron bunch. Contrary to \cite{Thomas.2017}, we use the full Li\'{e}nard Wiechert potentials to describe relativistic effects. Although we calculate the  implicitly given retarded time $t_{ret}$ numerically, we do this with higher precision and thus incorporate more of the retardation effects. We show that this model yields comparable results to the hexagonal lattices observed in \cite{Thomas.2017}. Our lattice structures are about one fifth of the size, which is mainly due to retardation and numerical resolution.
+
+\begin{acknowledgments}
+PLACEHOLDER: This work has been supported by EU EuCARD-2, ANAC2-projects and BMBF project 05K2016.
+\end{acknowledgments}
+
+\bibliography{paper_ref}
+\end{document}

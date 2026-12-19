@@ -1,0 +1,274 @@
+% !TeX spellcheck = en_US
+\documentclass[reprint,aps,showpacs]{revtex4-1}
+%\documentclass[prl, showpacs, twocolumn]{revtex4}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{epstopdf}
+\begin{document}
+\title{The filamented electron bunch of the bubble regime}
+\author{Lars Reichwein}
+\email{lars.reichwein@hhu.de}
+\author{Johannes Thomas}
+\author{Alexander Pukhov}
+\affiliation{Institut f\"{u}r Theoretische Physik I, Heinrich-Heine-Universit\"{a}t D\"{u}sseldorf, D-40225 D\"usseldorf, Germany}
+
+\date{\today}
+
+
+\newcommand{\jb}{\textbf{j} }
+\newcommand{\rb}{\textbf{r} }
+\newcommand{\db}{\textbf{d} }
+\newcommand{\nb}{\textbf{n} }
+\newcommand{\pb}{\textbf{p} }
+\newcommand{\vb}{\textbf{v} }
+\newcommand{\Vb}{\textbf{V} }
+\newcommand{\Ab}{\textbf{A} }
+\newcommand{\Bb}{\textbf{B} }
+\newcommand{\Eb}{\textbf{E} }
+\newcommand{\Pb}{\textbf{P} }
+\newcommand{\Fb}{\textbf{F} }
+\newcommand{\Xb}{\textbf{X} }
+\newcommand{\Hb}{\textbf{H} }
+\newcommand{\Rb}{\textbf{R} }
+\newcommand{\jbf}{\textbf{j} }
+\newcommand{\Jbf}{\textbf{J} }
+\newcommand{\kb}{\textbf{k} }
+\newcommand{\eb}{\textbf{e} }
+\newcommand{\ab}{\textbf{a} }
+\newcommand{\xb}{\textbf{x} }
+\newcommand{\yb}{\textbf{y} }
+\newcommand{\qb}{\textbf{q} }
+\newcommand{\Ub}{\textbf{U} }
+\newcommand{\ub}{\textbf{u} }
+\newcommand{\VEC}[3]{\ensuremath{\begin{pmatrix} #1\\ #2\\ #3\end{pmatrix}}}
+\newcommand{\betab}{\bm{\beta}}
+\newcommand{\multiX}{\mathbf{X}}
+\newcommand{\multiV}{\mathbf{V}}
+\newcommand{\multiPi}{\mathbf{\Pi}}
+
+\newcommand{\ext}{\text{ext}}
+\newcommand{\pe}{\text{pe}}
+\newcommand{\phy}{\text{phy}}
+\newcommand{\num}{\text{num}}
+\newcommand{\LW}{\text{LW}}
+\newcommand{\TR}{\text{TR}}
+\newcommand{\tot}{\text{tot}}
+\newcommand{\ret}{\text{ret}}
+\newcommand{\dB}{\text{dB}}
+
+\begin{abstract}
+	We present a theory for describing the inner structure of the electron bunch in the bubble regime using a random distribution of electrons inside the bubble and minimizing the system's energy. Consequently, we find filament-like structures in the direction of propagation. Looking at slices in this plane, we observe a hexagonal structure for a high number of particles, corresponding to the close-packing of spheres in two dimensions. The two-dimensional structures are in agreement with the equilibrium slice model (ESM).
+\end{abstract}
+
+\pacs{45.20.Jj, 13.40.-f, 29.27-a}
+\maketitle
+\section{Introduction}
+%	In contrast to conventional accelerators, plasma-based acceleration has the advantage of attaining higher energies over shorter acceleration distances due to the higher electric fields that can be applied \cite{Pukhov2002, Malka2012, Kostyukov2015}. For laser-based plasma accelerators a high intensity ($I=10^{18}$ W/cm$^2$) and short ($t \leq 1$ ps) laser pulse propagates through an underdense plasma. For intensities
+%	\begin{align}
+%		a_0 = \frac{e A_0}{mc^2}> 4,
+%	\end{align}
+%	where $a_0$ is the normalized amplitude of the laser vector potential, the highly non-linear broken wave regime, also known as bubble regime, occurs. Further, the density of the plasma should fulfill the relation
+%	\begin{align}
+%		S = \frac{n_e}{a_0 n_c}\ll 1
+%	\end{align}
+%	for the $S$-parameter \cite{Gordienko2005}, where $n_e$ is the electron density and $n_c$ the critical density of the plasma. In the bubble regime, the cavity called bubble travels behind the laser pulse displacing electrons. Some electrons can be captured by the bubble and are focused into an electron bunch inside the bubble \cite{Kalmykov2006, Kalmykov2009, Pronold2018}.
+%	
+%	In the past, some rough descriptions of the bunch structure were made by \cite{Schnell2012, Saevert2015}. We, however, are interested the in the sub-structure of it. A structuring of the electrons inside the bunch would lead to higher intensities and higher coherence for sources of Compton scattering \cite{Petrillo2012, Apostol2011}. 
+%	
+%	Originally, the substructure in three dimensions was described in \cite{Thomas2017} by using a Taylor expansion of the retarded Li\'{e}nard-Wiechert potentials in $v/c$. There, hexagonal lattices similar to Wigner crystals \cite{Wigner1934, Crandall1971} were observed in transverse direction, while in propagation direction filaments were formed. This approach allowed for the 3D description of the bunch in both the static and the dynamic case. The advantage of the using a Taylor expansion here is that the problem of retarded times can be treated more efficiently. The retarded time is given by
+%	\begin{align}
+%		t_{ret} = t - \frac{1}{c}|\rb_i - \rb_j(t_\ret)|,
+%	\end{align}
+%	where indices $i$ and $j$ represents different particles. This implicit form is simplified by using the Taylor expansion under the assumption that $v\ll c$. This however leads to incorrect inter-particle distances as the accelerated electrons actually are close to the speed of light.
+%	
+%	The approach of the Equilibrium Slice model (ESM) uses the full Li\'{e}nard-Wiechert potentials, thus leading to a better incorporation of retardation effects and thereby description of the two-dimensional structure \cite{Reichwein2018}. The ESM, however, is restricted two only two spatial dimensions and cannot resolve the temporal evolution of the bunch. The latter would require saving the history of every single particle in the bunch, making it computationally inefficient.
+%	
+%	The present paper uses the the ansatz of describing interaction of the electrons via a Lorentz transformation. This allows us to circumvent the problem of retarded times while still obtaining a description of the static three-dimensional structure. In the following section we will describe our mathematical model that contains the counteracting terms for the repulsive Coulomb interaction and the focusing bubble potential. Further, we will examine the scaling of the inter-particle distance heuristically using the approach of \cite{Reichwein2018}. After that we will discuss our numerical algorithm for finding the energetic minima and thus the structure of the system. Finally, we will present our results for the dependencies of the mean inter-particle distance regading momentum, plasma wavelength and total number of particles in \ref{sec:results}.
+
+In contrast to conventional accelerators, plasma-based acceleration has the advantage of attaining higher particle energies over shorter acceleration distances due to the higher electric field that can be applied \cite{Pukhov2002, Malka2012, Kostyukov2015}. In laser-driven plasma wake field acceleration (LWFA), a highly non-linear broken wave regime in form of an electronic plasma cavity called the „bubble regime“ can occur. The bubble regime arises for
+$a_0=eA_0/(mc^2) > 4$ and $S = n_e/(a_0 n_c)\ll 1$, where $a_0$ is the normalized amplitude of the laser vector potential and $S$ is the similarity parameter. Here, $e$ is the elementary charge, $m$ is the mass of the electron and $c$ is the speed of light, $n_e$ is the electron density and $n_c$ is the critical density  \cite{Gordienko2005}.
+
+The bubble potential is a nearly harmonic potential with electric fields of more than 100 GV/m.  In general plasma wakefields similar to the bubble can also be excited by dense and high energetic particle beams \cite{bibid}.
+The bubble is surrounded by an electronic layer from which electrons can be trapped and focused into the bubble center \cite{bibid}. The trapped electrons form the so-called electron bunch (or beam load).
+
+Besides this self-trapping mechanism there exist several other injection methods including pre-acceleration, ionization and density modulation techniques \cite{bibid}. In all cases the objective is to create electron bunches with an as small beam emittances as possible. The currently most promising methods are the ionization injection and the density down-ramp. Both methods produce electron beams with sub-fs duration, high peak currents in the range of several kA, energy spreads well below 1\% and excellent transverse emittances \cite{Huang2017, Baxevanis2017, Wang2018, Gonsalves2017, Tooley2017}.
+Density-down ramp is achieved by longitudinally modulating the plasma density with extremely large gradients \cite{Gonsalves2011, Swanson2017, Xu2017, Xu2017a}. Ionization injection requires a small amount of higher-Z gas, added to the gas used for acceleration \cite{Pak2010, Tochitsky2016}. In the case of the wakefield being driven by a short electron beam, the Trojan horse regime of underdense photocathode plasma wakefield acceleration is reached \cite{Hidding2012, Hidding2012a}. It can be used to decouple the electron bunch  generation process from the excitation of the accelerating plasma cavity. The combination of  the non-relativistic intensities required for tunnel ionization, a localized release volume as small as the laser focus, the greatly minimized transverse momenta, and the rapid acceleration leads to dense phase-space packets.
+In homogeneous plasma they can have ultra-low normalized transverse emittance in the bulk of $\mu$m mrad and a minimal energy spread in the 0.1\% range \cite{Hidding2012, Chen2014}. 
+
+Some rough descriptions of the bunch's structure already have been made using shadowgraphy or x-ray betatron radiation \cite{Saevert2015, Schnell2012}. We, however, are interested in the finer sub-structure of the bunch, which is interesting for  the field of short wavelength radiation. Here, a counter-propagating laser pulse is scattered back by a relativistic electron bunch such that spatially incoherent photons of a wide energy spectrum are obtained. If, however, the electron bunch exhibited a regular sub-structure, higher brightness and spatial coherence could be achieved \cite{Petrillo2012, Apostol2011}.
+
+
+The are two approaches to describe the bunch's structure that calculate the prevalent fields in different ways.
+Originally, the sub-structure was described in \cite{Thomas2017} using a Taylor expansion of the retarded Li\'{e}nard-Wiechert potentials up to second order in $v/c$. There, electronic filaments along the propagation direction of the bubble and hexagonal lattices in the transversal were observed. These regular electron structures are similar to Wigner crystals, known from other areas of plasma physics than wake field acceleration \cite{Wigner1934, Crandall1971, Morfill2009, Meissner1976, Dubin1999, Radzvilavicius2011}. The advantage of using a Taylor expansion is that the calculation of the implicitly given retarded time
+\begin{align}
+	t_{\ret} = t - \frac{1}{c}|\rb_i - \rb_j(t_\ret)|
+\end{align}
+can be circumvented. 
+Here, index $j$ indicates the radiation of a signal at time $t_{\ret}$ from position $\rb_j$, while index $i$ denotes an observer at time $t$ and position $\rb_i$ receiving the signal. This approach yields incorrect inter-particle distances, as radiative terms are neglected. In the second ansatz, the Equilibrium Slice model (ESM) uses the full Li\'{e}nard-Wiechert potentials but only examines two-dimensional slices transverse to the direction of propagation \cite{Reichwein2018}. This approach leads to hexagonal lattices as well, however with different inter-particle distances since the full Li\'{e}nard-Wiechert potentials are taken into account. The scaling of these distances regarding particle momentum and plasma wavelength were explained analytically by a heuristic two-particle model. Contrary to the approach via Taylor expansion, the ESM is restrained to only two spatial dimensions and a static description of the bunch as calculating the dynamics would require to save the particles' history making it computationally expensive. 
+
+In the present paper, we derive a new model for the three-dimensional structure of the bunch in the static case using a Lorentz transformation of the electromagnetic fields under the assumption that the velocity of the particles is constant but not their energy. This allows us to avoid the calculation of the retarded times while still describing the structure of the bunch with more precision than in \cite{Thomas2017}. In the following section of our paper we will cover the derivation of the Lorentz transformed fields which uses the approach of \cite{Jackson2013}. Using the terms for the focusing force of the bubble potential and the ones for the repulsive Coulomb interaction between the electrons, we can formulate an equilibrium state. This state will represent the structure the system will want to attain. In section \ref{sec:3d_equi} we will cover the numerical algorithm for minimizing the total force of the system and the choice of the step size. Further, we will discuss the dependencies of the mean inter-particle distance, since the propagation direction will show different scaling than the transverse direction due to the different strength of the electromagnetic fields in different directions. Finally, we will present the results of our simulations and particularly discuss the scaling regarding the total number of electrons.
+
+
+\section{Mathematical Model And Scaling Laws}
+In the following we derive the 3D inter-particle force in a system of interacting alongside-propagating relativistic electrons in an external bubble potential in a moving coordinate system. For the potential we choose the strongly simplified quasi-static 3D bubble model for electron acceleration in homogeneous plasma from \cite{Kostyukov2004}. Here, relativistic electrons are accelerated by the normalized force $F_z=-(1+V_0)\xi/4$, where $\xi = z - V_0 t$ is the longitudinal position inside of the moving bubble with the velocity $V_0$. The focusing to the $\xi$-axis is provided by the force $F_r=-(p_z+\gamma) \sqrt{x^2+y^2}/(4\gamma)$. Due to the cylinder symmetric form of the bubble potential, the electrons are also focused in $\xi$-direction, namely to the bubble center, where they have maximum energy. Since
+\begin{align}
+	\dot{\vb} \approx \frac{\Fb}{2m\gamma^3}
+\end{align}
+for relativistic particles, we have $|\dot{\vb}|\approx0$ and $\dot{\gamma}\approx0$ in a sufficiently small domain around the bubble origin. 
+
+From the previous work in \cite{Thomas2017} we can expect that the equilibrium configuration will be located in or at least near the bubble center. If we want to circumvent computing a Taylor series of the retarded electromagnetic potentials, we have to find a different way evaluating retarded times. In principle this is impossible for accelerated particles. Thus we use the  sensible approximation $|\vb_i|=0$ and $\vb_i=\vb$ for all particles $i$, allowing for a LT of the electromagnetic fields from the rest frame to the laboratory frame. In this case, the Coulomb interaction between all electrons is determined by the electric field
+\begin{align}
+	\Eb = \frac{q \rb}{r^2 \gamma (1- \beta^2 \sin(\psi))^{3/2}}
+\end{align}
+and the magnetic field
+\begin{align}
+	\Bb = \betab \times \Eb.
+\end{align}
+Here, $\beta = |\betab|$ and $\nb$ is the unit vector pointing from the moving charge to the observer. Further, $\psi=\arccos(\nb \cdot \hat{\vb})$ with $\hat{\vb}=\vb/|\vb|$. For all cases but $\beta = 0$, we see that the electric field is anisotropic. For angles $\psi = 0, \pi$ we see a weaker field by a factor of $\gamma^{-2}$, since the sine term vanishes, whereas for $\psi = \pm\pi/2$ the field is stronger by a factor of $\gamma$.
+
+
+
+Having calculated the electromagnetic fields, we can calculate the forces affecting a given particle. The total force onto the $i$-th electron is
+\begin{align}
+	\Fb_i = \Fb_{\ext,i} + \Fb_{C,i},
+\end{align}
+where $\Fb_{\ext,i}$ is the force exerted by the bubble potential and $\Fb_{C,i}$ is the sum over all Coulomb forces between electrons $i$ and $j$, such that
+\begin{align}
+	\Fb_{C,i} = \sum_{i=1}^{N} \Fb_{C,ij}.
+\end{align}
+The forces can be calculated by using the electromagnetic fields and the equation for the Lorentz force
+\begin{align}
+	\Fb_L = q\left(\Eb + \betab \times \Bb \right).
+\end{align}
+Minimizing the total forces $\Fb_i$ for all particles $i$ in the system we find its energetic minimum and thereby the corresponding structure. 
+
+Before conducting the simulations we already can estimate the scaling of the mean inter-particle distance regarding the parameters momentum $p$ and plasma wavelength $\lambda_{\pe}$. For this, we are able to use the heuristic approach of \cite{Reichwein2018} for the transverse direction, giving us
+\begin{align}
+	\Delta r = \sqrt[3]{\frac{r_e}{2\pi^3}}\left(\frac{\lambda_{\pe}}{\sqrt{\gamma}}\right)^{2/3}\propto p^{-1/3}\lambda_{\pe}^{2/3}
+\end{align}
+for the distance between two nearest neighbors in the two-dimensional lattice.
+Due to the structure of the fields, the particles sense a $1/\gamma$ times weaker interaction force in propagation direction, such that for a balance of the force of the bubble and the interaction we have
+\begin{align}
+	\frac{\Delta \xi}{4}= \frac{r_e}{\lambda_{\pe}}\frac{1}{\gamma^2}\frac{1}{(\Delta \xi)^2}
+\end{align}
+in the notation of \cite{Reichwein2018}, where time is normalized to the inverse plasma frequency $\omega_p^{-1}$, lengths to the inverse plasma wave number $k_p^{-1}$, kinetic momenta to $mc$, energies to $mc^2$, fields to $mc\omega_p/e$, charges to the elementary charge $e$, masses to the electron rest mass $m$ and potentials to $mc^2/e$. The variable $r_e=2\pi e^2/(mc)^2$ represents the classical electron radius. Therefore the scaling of the inter-particle distance in propagation direction is
+\begin{align}
+	\Delta \xi \propto p^{-2/3} \lambda_{\pe}^{2/3}.
+\end{align}
+The heuristic analytical model cannot explain the scaling regarding the total number of particles $N$ at the moment. We will, however, look at this dependency numerically and give some ideas to what influences this behavior in section \ref{sec:discussion}.
+%\begin{figure*}[htpb]
+%	\centering
+%	\includegraphics[width=\textwidth]{img/3panel.eps}
+%	\caption{Formation of the central filament for increasing gradient descent iterations from left to right. Notice the particles twirling onto the $\xi$-axis. A similar behavior can be seen for too many particles that are being forced into one filament; they try to escape into the $x$-$y$-plane.}
+%\end{figure*}
+\section{The 3D equilibrium state}\label{sec:3d_equi}
+In order to find the equilibrium structure of the electron bunch we use the so-called steepest descent method. At a given position $\Xb^k=(\rb_1^k,\dots,\rb_N^k)$ we calculate the gradient $\nabla f(\Xb^k)$ of the function $f(\Xb)$ that is to be minimized (in our case the magnitude of the total forces $\Fb_i$). The gradient always points in the direction of steepest ascent, so going in the opposite direction brings us closer to the structure with minimal energy where $(\nabla_\Xb f)[\Xb_0] = 0$. Therefore, we can write our iterative algorithm as
+\begin{align}
+	\Xb^{k+1} = \Xb^k - \alpha_k \nabla_k f(\Xb^k),
+\end{align}
+where $\alpha_k$ is a parameter for the step size at iteration $k$. The choice of this step size is crucial for our algorithm to converge, since large steps lead to jumping over the position of the minimum while too small step sizes lead to slow convergence.  In our case the choice of
+\begin{align}
+	\alpha_k = \frac{\Delta x \cdot \Delta g}{\Delta g \cdot \Delta g}
+\end{align}
+according to \cite{Barzilai1988} is sufficient. Here, $\Delta x$  and $\Delta g$ are the differences in position and gradient between the iterations $k$ and $k-1$, respectively. Using the steepest descent method we find a local minimum. Generally, this does not need to be a global minimum as well. However, using the technique of stochastic tunneling \cite{Hamacher1999, Metropolis1953} we are able to show that the structures we obtain actually are the global minima of the system. In these methods a random vector is added onto the position $\Xb^k$ such that valleys in the potential landscape, that normally would have been hidden from the gradient descent method due to surrounding hills, can be reached.
+
+We distribute a fixed number of $N$ particles randomly inside a spherical volume with a given momentum $p$ and plasma wavelength $\lambda_{\pe}$. The main structure we observe, is a central filament on the $\xi$ axis (Fig.\ \ref{fig:3panel}). For a sufficiently high number of particles surrounding elliptic shells can form (Fig.\ \ref{fig:highN}b).
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{img/3d_cold.png}
+	\caption{Schematic depiction of the resulting structure for $N=20000$ electrons. Notice the central filament surrounded by several ellipsoid shells.}\label{fig:3d_shells}
+\end{figure}
+
+In order to generate a strongly simplified three-dimensional depiction of the electron distribution at hand, we need to classify the various shells and filaments. To do so, we look at the transverse cross section in Fig.\ \ref{fig:highN}a and plot the corresponding radial density profile (Fig.\ \ref{fig:histogram}). Then, after having fitted a multi-Gaussian (red curve) to the distribution (black histogram), we define: \textit{A shell is the set of all electrons inside the $\sqrt{2}\sigma$ environment of one Gaussian distribution.} A final visualization for the structure in Fig.\ \ref{fig:highN} is shown in Fig.\ \ref{fig:3d_shells}.
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{img/hist.eps}
+	\caption{Histogram of the number of particles in the final distribution for a given depending on the relative radius $R$. The different peaks represent the occurring shells with a certain thickness.}
+	\label{fig:histogram}
+\end{figure}
+\begin{figure}
+	\includegraphics[width=0.6\columnwidth]{img/20k_slice_new.eps}
+	\includegraphics[width=\columnwidth]{img/20k_side_new.eps}
+	\caption{Cross section of the 3D equilibrium structure for $N=20000$ electrons. a) Transverse cross section in the $\xi=0$-plane. b) Longitudinal cross section in the $x=0$-plane.}
+	\label{fig:highN}
+\end{figure}
+
+
+\section{Numerical Scaling}\label{sec:results}
+For our first series of simulations we vary the momentum between 50 MeV/c and 500 MeV/c for $N=1000$ electrons and a plasma with $\lambda_{\pe}=100$ $\mu$m. The resulting structure is a single filament in propagation direction (Fig.\ \ref{fig:3panel}). We obtain a dependence according to our previously calculated scaling laws, i.e.
+\begin{align}
+	\Delta \xi &\propto p^{-2/3}.
+\end{align}
+The inter-particle distances are in the region of tens to hundreds of picometers in transverse direction and roughly a tenth of that in $\xi$ (see Fig.\ \ref{fig:momentum}). These distances are well under the diameter of an atom. Thus, we need to consider, if quantum effects could play any role in this regime, even though electrons can be considered as point-like particles. The ratio between inter-particle distance and  de Broglie wavelength $\lambda_{\dB}$ gives some indication regarding that.
+The wavelength is given by $\lambda_{\dB} = 2\pi\hbar/(pc)$, where $\hbar$ is the reduced Planck constant and $p=\gamma m c$ is the relativistic momentum of the electron. For a Lorentz factor $\gamma = 100$ we obtain $\lambda \approx$ 24 fm, which is orders of magnitude below our simulation results for the inter-particle distance. Therefore, we can neglect quantum effects here.
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{img/LT_momentum.eps}
+	\caption{Dependence of the mean inter-particle distance for a constant number of $N=1000$ electrons and $\lambda_{\pe}=10^5$ nm in propagation direction ($\Delta \xi$) and transverse direction ($\Delta r$).}\label{fig:momentum}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{img/LT_wl.eps}
+	\caption{Scaling of the mean inter-particle distance with the plasma wavelength $\lambda_{\pe}$ for $N=1000$ electrons and $p=100$ MeV/c.}\label{fig:wl}
+\end{figure}
+
+Scaling regarding $\lambda_{\pe}$ (Fig.\ \ref{fig:wl}) is in agreement with our analytic results as well and therefore yields
+\begin{align}
+	\Delta \xi \propto \lambda_{\pe}^{2/3}.
+\end{align}
+
+
+Lastly, we keep $p$ and $\lambda_{\pe}$ fixed, but vary the number of electrons for each simulation.  For a sufficiently high number of particles we observe additional shells surrounding the main filament we have seen before (Fig.\ \ref{fig:highN}). The resulting dependence of the inter-particle distance on $N$ is
+\begin{align}
+	\Delta \xi &\propto N^{-0.75},
+\end{align}
+which can be seen in Fig.\ \ref{fig:N}. 
+We further specify an initial distribution on a 2D slice (such that $\xi=\text{const.}$ for all electrons), and embedding it in the 3D model. As a result, the two-dimensional structure persists and hexagonal lattices are observed. The scaling of the mean inter-particle distance $\Delta r$ in the slice regarding the different parameters is given by
+\begin{align}
+	\Delta r \propto p^{-1/3}\lambda_{\pe}^{2/3}N^{-0.14},
+\end{align}
+which is in excellent agreement with the ESM.
+
+The exponents for the dependency on $N$ cannot be explained by our two-particle model, in fact scaling laws regarding the number of particles are a problem in further fields of physics \cite{James1998}. We can, however, explain the behavior phenomenologically to some extent.
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{img/LT_N.eps}
+	\caption{Simulation results for $\lambda_{\pe}=10^5$ nm and $p=100$ MeV/c for a varying number of particles.}\label{fig:N}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+\begin{figure*}
+	\centering
+	\includegraphics[width=\textwidth]{img/3panel.eps}
+	\caption{Formation of the central filament for increasing gradient descent iterations from left to right. Notice the particles twirling onto the $\xi$-axis. A similar behavior can be seen for too many particles that are being forced into one filament; they try to escape into the $x$-$y$-plane.}
+	\label{fig:3panel}
+\end{figure*}
+%\begin{figure}[htpb]
+%	\centering
+%	\includegraphics{img/3panel_vertical.eps}
+%	\caption{Formation of the central filament for increasing gradient descent iterations from left to right. Notice the particles twirling onto the $\xi$-axis. A similar behavior can be seen for too many particles that are being forced into one filament; they try to escape into the $x$-$y$-plane.}
+%\end{figure}
+Considering the case of the 2D structure, for $N=2$ we see a straight line for the equilibrium structure and for $N=3$ a triangle, since the repelling Coulomb force causes the electrons to be apart as far as possible from each other (see Fig.\ \ref{fig:shells2d}). Opposing to that, the parabolic bubble potential confines the electrons and focuses them to its center. The interplay of these to effects leads to the close packing of spheres in two dimensions with an hcp lattice. For $N=7$, we have one particle in the middle surrounded by one full shell of six further electrons. Adding another particle to the densest packing, we break the symmetry, meaning that we now see different distances for the electrons while before, every electron had the same distance to one another.  Only if a sufficient amount of further electrons are supplied, we can fill up the next shell, such that the maximum symmetry is restored. For higher shells, a lot more particles are needed than the six that make up the first shell (see the case for $N=20$ in Fig.\ \ref{fig:shells2d}).
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{img/uebersicht_schalen.eps}
+	\caption{Formation of the different shells for higher number of particles $N$. Notice the symmetry breaking for the transition $N=7 \to N=8$.}\label{fig:shells2d}
+\end{figure}
+
+If we move on to the three-dimensional case, we now have two competing effects. At first, only the central filament is being filled for a low number of electrons due to the different strength of the electric field in the different spatial directions. Increasing the number of particles is accompanied by reducing the inter-particle distance. If this distance cannot be further reduced without sacrificing minimal energy, the filament starts to curl into a helix-like structure (similar to the modus operandi of the algorithm seen in Fig.\ \ref{fig:3panel}). This is comparable to the two-dimensional zigzag-structure observed in \cite{Pyka2013}. Even higher number of particles break up this structure; the filament seems to explode in the middle. This is the transition to additional filaments surrounding the one at the center: the structure still does not have enough particles to completely fill those new filaments but starts to build up the hcp structure in transverse direction.
+These two competing minima, one being the filament structure, the other being the hexagonal lattice, leads to the scaling of $\Delta \xi \propto N^{-0.75}$.
+
+In comparison to the model of \cite{Thomas2017}, where the Taylor expansion in $v/c$ was used, we now see fewer and intact filaments throughout the whole length of the structure, where as then many short filaments could be seen. This is due to the incorporation of more relativistic effects in our model, also leading to smaller distances in the range of picometers rather than nanometers like in \cite{Thomas2017}. We do however still see those hexagonal lattices, albeit with smaller inter-particle distances. As we have already seen in the ESM \cite{Reichwein2018}, this again is due to retardation effects.
+\section{Conclusion}
+We have presented a theory for describing the three-dimensional structure of the electron bunch in the bubble regime. The basis of our model is the Lorentz transformation of the electromagnetic fields, allowing us to avoid the calculation of implicit retarded times. This approach leads to the observation of electronic filaments in the propagation direction of the bubble. For a low number of particles, instead of many fragmentary filaments as in \cite{Thomas2017}, one main filament containing all electrons of the bunch can be seen. A higher number of particles leads to the breaking of this filament and finally many curved filaments.
+The formation of these additional filaments corresponds to the outer shells of the ESM \cite{Reichwein2018}. Scaling laws regarding the dependence of the mean inter-particle distance on momentum and plasma wavelength are derived by a heuristic two-particle model. 
+The distances in the sub-nanometer regime in transverse direction or even tens-of-picometer in propagation direction are smaller than previously observed due to the higher incorporation of relativistic effects. Since, however, the de Broglie wavelength is in the range of some femtometers, we can neglect quantum effects at this point in time.
+\begin{acknowledgments}
+	Ich bin ein kleiner Platzhalter!
+\end{acknowledgments}
+\nocite{Landau2009}
+\bibliography{ref_plasma}
+\end{document}

@@ -1,0 +1,446 @@
+% Draft: rest-frame formulation of beam-load Coulomb crystals in the bubble regime
+% Status: working draft for discussion. Analytical estimates are order-of-magnitude
+% unless stated otherwise; numerical verification is pending.
+\documentclass[pre,twocolumn,showpacs,superscriptaddress,amsmath,amssymb]{revtex4-1}
+\usepackage{graphicx}
+\usepackage{bm}
+
+\newcommand{\rb}{\mathbf{r}}
+\newcommand{\vb}{\mathbf{v}}
+\newcommand{\pb}{\mathbf{p}}
+\newcommand{\nb}{\mathbf{n}}
+\newcommand{\Eb}{\mathbf{E}}
+\newcommand{\Bb}{\mathbf{B}}
+\newcommand{\Fb}{\mathbf{F}}
+\newcommand{\Ab}{\mathbf{A}}
+\newcommand{\ez}{\hat{\mathbf{e}}_z}
+\newcommand{\perpi}{{\perp}}
+\newcommand{\Sr}{S^{\prime}}
+
+\begin{document}
+
+\title{Relativistic beam-load crystals as Coulomb clusters in the rest frame of the bunch}
+
+\author{[Draft for discussion -- authors to be decided]}
+\affiliation{Institut f\"{u}r Theoretische Physik I, Heinrich-Heine-Universit\"{a}t D\"{u}sseldorf, D-40225 D\"usseldorf, Germany}
+
+\date{\today}
+
+\begin{abstract}
+The spatial structure of ultra-cold electron bunches in the bubble regime has so far been described in the laboratory frame, where all electrons move with $v\simeq c$ and the retarded mutual interaction requires either a Taylor expansion of the Li\'enard--Wiechert potentials in $v/c$, an explicit computation of retarded times, or the assumption of unaccelerated motion. Here we formulate the problem in the (accelerated) rest frame of the bunch. In this frame the relative velocities are small and controlled by the emittance and the energy spread, so that the expansion in $v'/c$ that underlies the Darwin interaction becomes a controlled approximation. To leading order the equilibrium problem reduces to electrostatics: a Coulomb cluster in an anisotropic harmonic trap with aspect ratio $\omega'_\perp/\omega'_\parallel\simeq\gamma_0$. Without free parameters this formulation reproduces the scaling laws and absolute inter-particle distances of the equilibrium slice model, explains the $N$-dependence that was so far only obtained numerically, and recovers the results of the earlier Taylor-expanded model as the special case of an expansion performed in the wrong frame. The rest-frame picture further yields (i) a condition for longitudinal confinement that involves the bubble phase velocity and the proper acceleration of the bunch, (ii) a link to the structural transitions of anisotropically confined ion crystals (chain, zigzag, helix, shells), and (iii) a natural definition of a rest-frame coupling parameter, which allows to estimate the emittance below which crystallization can be expected.
+\end{abstract}
+
+\pacs{52.38.Kd, 52.27.Jt, 52.27.Lw, 41.75.Jv}
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+In the bubble regime of laser-driven and in the blow-out regime of beam-driven plasma wakefield acceleration, trapped electrons are accelerated and focused by a nearly harmonic wakefield potential. If the emittance of the beam load is sufficiently small, the mutual repulsion of the electrons balances the focusing force and highly ordered equilibrium structures can form \cite{Thomas2017,Reichwein2018,Reichwein2020a,Reichwein2020b}. The central difficulty of all previous descriptions is the retarded electron--electron interaction. In the laboratory frame all electrons move with $v\simeq c$; the retarded time $t_\mathrm{ret}=t-|\rb_i(t)-\rb_j(t_\mathrm{ret})|/c$ is given only implicitly and, as shown below, reaches back over times $\propto\gamma^2$ for electrons travelling one behind the other.
+
+Three approaches have been used so far:
+(a) a Taylor expansion of the retarded potentials in $v/c$ up to second order, which yields a Darwin-type interaction \cite{Thomas2017};
+(b) the equilibrium slice model (ESM), which evaluates the full Li\'enard--Wiechert potentials for a coherently accelerated 2D slice with constant radial positions \cite{Reichwein2018};
+(c) a Lorentz transformation of the field of a uniformly moving charge, i.e., $\dot{\vb}_i=0$, applied to the full 3D bunch \cite{Reichwein2020a} and extended to finite emittance \cite{Reichwein2020b}.
+
+The approaches (b) and (c) give mutually consistent transverse scaling laws, while (a) predicts inter-particle distances that are larger by a factor $\propto\gamma^{1/3}$ \cite{Reichwein2018}. A common framework that explains these differences, provides the $N$-dependence analytically and states the limits of validity explicitly is missing.
+
+In this work we change the frame of reference. In the instantaneous rest frame $\Sr$ of the bunch centre, the velocities of all electrons are small for a cold bunch, and the expansion parameter of the Darwin interaction is no longer $v\simeq1$ but the rest-frame velocity $v'\ll1$. The price is that $\Sr$ is accelerated by the wakefield, and that the external bubble fields have to be transformed into $\Sr$. We show that both effects can be treated systematically and that they give rise to physically transparent conditions.
+
+The paper is organized as follows. In Sec.~\ref{sec:lab} we summarize the laboratory-frame model and quantify the retardation problem. In Sec.~\ref{sec:restframe} we transform the external fields into the rest frame and discuss the consequences of its acceleration. In Sec.~\ref{sec:interaction} we derive the rest-frame interaction and its small parameters. Section~\ref{sec:equilibrium} discusses the equilibrium state as an electrostatic Coulomb cluster and compares the resulting scaling laws with Refs.~\cite{Thomas2017,Reichwein2018,Reichwein2020a}. In Sec.~\ref{sec:dynamics} we outline the back transformation and the treatment of dynamics. Consequences for finite emittance and open questions are discussed in Sec.~\ref{sec:discussion}.
+
+%=====================================================================
+\section{Laboratory-frame model and the retardation problem}\label{sec:lab}
+%=====================================================================
+We use the normalization of Refs.~\cite{Reichwein2018,Reichwein2020a}: time to $\omega_p^{-1}$, length to $k_p^{-1}=c/\omega_p$, momentum to $m_ec$, energy to $m_ec^2$, fields to $m_ec\omega_p/e$ and charge to $e$, so that an electron has $q=-1$. The strength of the Coulomb interaction is then measured by the single dimensionless parameter
+\begin{equation}
+\Lambda = k_p r_e = \frac{2\pi r_e}{\lambda_{pe}},\qquad r_e=\frac{e^2}{m_ec^2},
+\label{eq:Lambda}
+\end{equation}
+which is identical to the prefactor $\Lambda$ of Ref.~\cite{Reichwein2018}. For $\lambda_{pe}=100\,\mu$m one has $\Lambda\approx1.8\times10^{-10}$.
+
+\subsection{External bubble fields}
+Inside the bubble we use the quasi-static phenomenological model of Ref.~\cite{Kostyukov2004} in the limit $V_0\to1$ for the fields,
+\begin{equation}
+\Eb^b=\Big(\frac{x}{4},\frac{y}{4},\frac{\xi}{2}\Big),\qquad
+\Bb^b=\Big(\frac{y}{4},-\frac{x}{4},0\Big),\qquad \xi=z-V_0t,
+\label{eq:bubblefields}
+\end{equation}
+which corresponds to the wakefield potential $\Psi=\varphi-A_z=(x^2+y^2+\xi^2)/8$ used in Ref.~\cite{Reichwein2018}. An electron with velocity $\vb=\beta\ez$ experiences
+\begin{equation}
+\Fb^b_\perp=-\frac{1+\beta}{4}\rb_\perp,\qquad F^b_z=-\frac{\xi}{2}.
+\label{eq:labforces}
+\end{equation}
+For $\beta\to1$ the transverse force reduces to the familiar $-\rb_\perp/2$.
+
+\subsection{Magnitude of the retardation}
+To quantify the retardation problem we consider a source electron and an observer that move with the same constant velocity $\beta\ez$. Let the observer be at the origin at $t=0$ and the source at transverse distance $\rho$ and longitudinal offset $s$ (positive if the source is ahead). The retarded time follows from $-t_r=\sqrt{\rho^2+(s+\beta t_r)^2}$, which is a quadratic equation in $t_r$ with the physical root
+\begin{equation}
+t_r=\gamma^2\Big[\beta s-\sqrt{s^2+\rho^2/\gamma^2}\Big].
+\label{eq:tret}
+\end{equation}
+Three limits are instructive:
+\begin{align}
+s=0:&\quad t_r=-\gamma\rho,\label{eq:tret_side}\\
+\rho=0,\ s>0:&\quad t_r=-\frac{s}{1+\beta}\approx-\frac{s}{2},\label{eq:tret_ahead}\\
+\rho=0,\ s<0:&\quad t_r=-\gamma^2(1+\beta)|s|\approx-2\gamma^2|s|.\label{eq:tret_behind}
+\end{align}
+The field of a trailing electron thus reaches the leading one only after a time $\propto\gamma^2|s|$. For a bunch of length $L=10$\,nm and $\gamma=500$ this corresponds to $\approx17$\,ps, and for $L=1\,\mu$m to $\approx1.7$\,ns, i.e., to a history that may extend to times before the injection of the bunch. Any laboratory-frame approach that evaluates the full Li\'enard--Wiechert potentials must therefore either store the history over such times or replace it by a model trajectory, as done in Refs.~\cite{Reichwein2018,Reichwein2020a}.
+
+The asymmetry between Eqs.~(\ref{eq:tret_ahead}) and (\ref{eq:tret_behind}) is a consequence of the simultaneity of the laboratory frame. In the common rest frame of source and observer both lags are equal to the rest-frame distance $R'=\sqrt{\rho^2+\gamma^2s^2}$. This observation motivates the change of frame.
+
+%=====================================================================
+\section{The rest frame of the bunch}\label{sec:restframe}
+%=====================================================================
+\subsection{Transformation of the external fields}
+Let $\gamma_0$, $\beta_0$ be the Lorentz factor and velocity of the bunch centre. The instantaneous rest frame $\Sr$ is defined by the boost
+\begin{equation}
+t'=\gamma_0(t-\beta_0z),\quad z'=\gamma_0(z-\beta_0t),\quad \rb'_\perp=\rb_\perp .
+\label{eq:boost}
+\end{equation}
+The fields transform as
+\begin{align}
+E'_z&=E_z, & \Eb'_\perp&=\gamma_0\big(\Eb_\perp+\beta_0\ez\times\Bb\big),\nonumber\\
+B'_z&=B_z, & \Bb'_\perp&=\gamma_0\big(\Bb_\perp-\beta_0\ez\times\Eb\big).
+\label{eq:fieldtrafo}
+\end{align}
+Inserting Eq.~(\ref{eq:bubblefields}) gives the transverse fields
+\begin{equation}
+\Eb'_\perp=\gamma_0\frac{1+\beta_0}{4}\rb'_\perp,\qquad
+\Bb'_\perp=\gamma_0\frac{1+\beta_0}{4}\,(y',-x'),
+\label{eq:Eperp_rest}
+\end{equation}
+so that an electron at rest in $\Sr$ experiences a transverse restoring force $-K_\perp\rb'_\perp$ with
+\begin{equation}
+K_\perp=\gamma_0\frac{1+\beta_0}{4}\simeq\frac{\gamma_0}{2}.
+\label{eq:Kperp}
+\end{equation}
+This is $\gamma_0$ times the laboratory force (\ref{eq:labforces}), in agreement with the transformation law of the transverse force on a particle at rest in $\Sr$. Note that the transverse trap does not depend on $\xi$ in the model (\ref{eq:bubblefields}) and is therefore static in $\Sr$.
+
+The longitudinal field $E'_z=\xi/2$ has to be expressed in rest-frame coordinates. With Eq.~(\ref{eq:boost}),
+\begin{equation}
+\xi=\gamma_0(1-\beta_0V_0)\,z'+\gamma_0(\beta_0-V_0)\,t'\equiv\xi_c(t')+\mu z',
+\label{eq:xi_rest}
+\end{equation}
+where we introduced the stretching factor
+\begin{equation}
+\mu=\gamma_0(1-\beta_0V_0)
+\label{eq:mu}
+\end{equation}
+and the slowly varying position $\xi_c(t')$ of the bunch centre inside the bubble. In $\Sr$ the bubble field is a pattern that moves with the velocity $w'=(V_0-\beta_0)/(1-\beta_0V_0)$, and the longitudinal force on an electron at rest reads
+\begin{equation}
+F'_z=-\frac{\xi_c}{2}-\frac{\mu}{2}z'.
+\label{eq:Fz_rest}
+\end{equation}
+Three cases are of interest:
+\begin{align}
+V_0=\beta_0:&\quad \mu=\frac{1}{\gamma_0},\ w'=0,\label{eq:mu_comoving}\\
+V_0=1:&\quad \mu=\frac{1}{\gamma_0(1+\beta_0)},\ w'=-1,\label{eq:mu_luminal}\\
+\gamma_b\ll\gamma_0:&\quad \mu\simeq\frac{\gamma_0}{2\gamma_b^2},\ w'\simeq-1,\label{eq:mu_dephasing}
+\end{align}
+with $\gamma_b=(1-V_0^2)^{-1/2}$. Only in the phase-locked case (\ref{eq:mu_comoving}) is the external field static in $\Sr$. In the luminal case (\ref{eq:mu_luminal}) the pattern sweeps backwards through the bunch with the speed of light, and the stiffness differs from (\ref{eq:mu_comoving}) by a factor $1/(1+\beta_0)$. For a realistic bubble velocity with $\gamma_b\ll\gamma_0$ the instantaneous gradient is large, but it is accompanied by a fast dephasing $d\xi_c/dt'=-\mu w'$ (Sec.~\ref{sec:timescales}). This shows that the longitudinal stiffness felt by the bunch is not a property of the bubble alone but depends on the relative motion of bunch and bubble.
+
+\subsection{Consequences of the acceleration of $\Sr$}
+The homogeneous part of Eq.~(\ref{eq:Fz_rest}) accelerates the reference electron with the proper acceleration
+\begin{equation}
+a_0=-\frac{\xi_c}{2}.
+\label{eq:a0}
+\end{equation}
+The rest frame is therefore not inertial. Close to the reference electron the appropriate coordinates are Rindler coordinates with the line element
+\begin{equation}
+ds^2=-(1+a_0z')^2dt'^2+dz'^2+d\rb_\perp'^2 .
+\label{eq:rindler}
+\end{equation}
+A particle that stays at rest at the height $z'$ must have the proper acceleration
+\begin{equation}
+a(z')=\frac{a_0}{1+a_0z'}\simeq a_0-a_0^2z'.
+\label{eq:rindler_accel}
+\end{equation}
+The wakefield, however, supplies $a_0-\mu z'/2$ [Eq.~(\ref{eq:Fz_rest})]. The difference acts as an additional force in $\Sr$, and the equation of motion along $z'$ becomes
+\begin{equation}
+\frac{d^2z'}{d\tau^2}=-\Big(\frac{\mu}{2}-a_0^2\Big)z'+\frac{F'_{z,\mathrm{int}}}{m}\equiv-K_\parallel z'+\frac{F'_{z,\mathrm{int}}}{m}.
+\label{eq:Kpar}
+\end{equation}
+The term $a_0^2z'$ is the rest-frame version of Bell's spaceship effect \cite{Dewan1959}: two electrons that experience the same laboratory force keep their laboratory distance, so that their proper distance $L'=\gamma(t)L$ grows while the bunch is accelerated. In the laboratory frame the same physics appears as a slow change of the equilibrium configuration with $\gamma(t)$.
+
+Longitudinal confinement in $\Sr$ requires $K_\parallel>0$, i.e.,
+\begin{equation}
+\xi_c^2<2\mu .
+\label{eq:confinement}
+\end{equation}
+For the phase-locked case $\mu=1/\gamma_0$ and $\gamma_0=500$ this gives $|\xi_c|<0.063$, i.e., $|\xi_c|\lesssim1\,\mu$m for $\lambda_{pe}=100\,\mu$m. A longitudinal equilibrium can therefore only exist in a narrow region around the bubble centre where $E_z\simeq0$, which is reached close to dephasing. The transverse condition $a_0^2<K_\perp$, in contrast, is satisfied everywhere inside the bubble.
+
+\subsection{Time scales}\label{sec:timescales}
+The rest-frame oscillation frequencies are $\omega'_\perp=\sqrt{K_\perp}$ and $\omega'_\parallel=\sqrt{K_\parallel}$. Transformed to laboratory time ($dt=\gamma_0d\tau$), the corresponding periods for $a_0\to0$ and $\mu=1/\gamma_0$ are
+\begin{equation}
+T_\perp=2\pi\sqrt{2\gamma_0},\qquad T_\parallel=2\pi\sqrt{2}\,\gamma_0^{3/2},
+\label{eq:periods}
+\end{equation}
+in units of $\omega_p^{-1}$. $T_\perp$ is the betatron period. For $\lambda_{pe}=100\,\mu$m and $\gamma_0=500$ one obtains $T_\perp\approx11$\,ps and $T_\parallel\approx5$\,ns. The transverse structure can therefore relax within the lifetime of the bubble, whereas a longitudinal equilibrium needs times that are comparable to or longer than typical acceleration and dephasing times.
+
+The quasi-static treatment of $\Sr$ requires that $\xi_c$, $\gamma_0$ and thus $K_\perp$, $K_\parallel$ change adiabatically, i.e., slowly compared to the respective oscillation periods. With $d\ln\gamma_0/d\tau\simeq a_0$ this condition is $a_0\ll\omega'_\perp$ for the transverse and $a_0\ll\omega'_\parallel$ for the longitudinal dynamics. The latter coincides with Eq.~(\ref{eq:confinement}) up to a factor of order unity.
+
+%=====================================================================
+\section{Electron--electron interaction in the rest frame}\label{sec:interaction}
+%=====================================================================
+\subsection{Small parameters}
+In $\Sr$ the electrons move with velocities $\vb'_i$ and experience accelerations $\dot{\vb}'_i$. The retarded Li\'enard--Wiechert potentials of particle $j$ at the position of particle $i$ are
+\begin{equation}
+\varphi'_{ij}=\frac{-\Lambda}{R'_{ij}-\vb'_j\cdot\mathbf{R}'_{ij}}\Big|_{\mathrm{ret}},\qquad
+\Ab'_{ij}=\vb'_j\,\varphi'_{ij}\Big|_{\mathrm{ret}}.
+\label{eq:LW_rest}
+\end{equation}
+The retardation time is now simply the light travel time $R'_{ij}$. During this time the source moves by $v'R'_{ij}$ and changes its velocity by $\dot v'R'_{ij}$. The expansion of Eq.~(\ref{eq:LW_rest}) around the instantaneous positions is therefore controlled by two small parameters,
+\begin{equation}
+\epsilon_v=\max_i|\vb'_i|,\qquad \kappa=a_0R',
+\label{eq:smallparams}
+\end{equation}
+where $R'$ is the largest relevant rest-frame distance. For the bunch length $L$ in the laboratory frame one has $R'\simeq\gamma_0L$ and, in physical units,
+\begin{equation}
+\kappa=\frac{a_0\,\gamma_0L}{c^2}=\frac{|\xi_c|}{2}\,\gamma_0\,k_pL .
+\label{eq:kappa}
+\end{equation}
+For $\lambda_{pe}=100\,\mu$m, $\gamma_0=500$ and $|\xi_c|=0.1$ we find $\kappa\approx0.016$ for $L=10$\,nm, but $\kappa\approx1.6$ for $L=1\,\mu$m. Between nearest neighbours $\kappa$ is always negligible. For long bunches, however, the interaction between distant parts of the bunch is affected by the acceleration of $\Sr$. For a common uniform proper acceleration this correction is known exactly: the field of a charge at rest in the Rindler frame (\ref{eq:rindler}) is Born's field of a uniformly accelerated charge \cite{Born1909}, which can replace the Coulomb field for the far-field part of the interaction.
+
+\subsection{Rest-frame velocities from emittance and energy spread}
+The transverse momentum $p_\perp$ is invariant under the boost (\ref{eq:boost}). For an electron with $p_\perp\ll p_\parallel$ the rest-frame velocity is therefore
+\begin{equation}
+v'_\perp\simeq p_\perp=\gamma_0\beta_0\,\theta\simeq\frac{\varepsilon_n}{\sigma_\perp},\qquad \theta=\frac{p_\perp}{p_\parallel},
+\label{eq:vperp_rest}
+\end{equation}
+where $\varepsilon_n$ is the normalized emittance and $\sigma_\perp$ the transverse size. An electron with $\gamma=\gamma_0(1+\delta)$ has the relative velocity $\beta-\beta_0\simeq\delta/\gamma_0^2$, and relativistic velocity addition gives
+\begin{equation}
+v'_\parallel=\frac{\beta-\beta_0}{1-\beta\beta_0}\simeq\gamma_0^2(\beta-\beta_0)\simeq\delta .
+\label{eq:vpar_rest}
+\end{equation}
+The rest-frame ``temperature'' of the bunch is thus set by $\gamma_0\theta$ in the transverse direction and by the relative energy spread $\delta$ in the longitudinal direction. The rest-frame description is a controlled approximation if
+\begin{equation}
+\gamma_0\theta\ll1\quad\text{and}\quad\delta\ll1 .
+\label{eq:validity_v}
+\end{equation}
+Note that the first condition involves $\gamma_0\theta$ and not $\theta$ alone: the laboratory divergence is amplified by $\gamma_0$ in $\Sr$.
+
+\subsection{Darwin interaction in the rest frame}
+For $\epsilon_v\ll1$ and $\kappa\ll1$ we can follow the derivation of Ref.~\cite{Thomas2017} [Eqs.~(8)--(22) therein], i.e., the expansion of the retarded potentials up to terms that are bilinear in the velocities and the elimination of the acceleration-dependent terms by a gauge transformation \cite{Landau}. The only difference is that the expansion is now performed in $\Sr$. The resulting Lagrangian is
+\begin{align}
+L'=&\sum_i\Big[-\frac{1}{\gamma'_i}-U_\mathrm{ext}(\rb'_i,t')\Big]-\sum_{i<j}\frac{\Lambda}{R'_{ij}}\nonumber\\
+&+\sum_{i<j}\frac{\Lambda}{2R'_{ij}}\Big[\vb'_i\cdot\vb'_j+(\vb'_i\cdot\nb'_{ij})(\vb'_j\cdot\nb'_{ij})\Big]
++\mathcal{O}(\epsilon_v^4,\kappa),
+\label{eq:darwin_rest}
+\end{align}
+with the external potential
+\begin{equation}
+U_\mathrm{ext}(\rb',t')=\frac{K_\perp}{2}r'^2_\perp+\frac{K_\parallel}{2}z'^2
+\label{eq:Uext}
+\end{equation}
+and the magnetic part of the bubble field (\ref{eq:Eperp_rest}), which contributes a force $\mathcal{O}(\epsilon_v)$ on moving electrons. The corresponding Hamiltonian is obtained in the same way as Eq.~(23) of Ref.~\cite{Thomas2017},
+\begin{align}
+H'=&\sum_i\Big[\gamma'_i+U_\mathrm{ext}(\rb'_i)\Big]+\sum_{i<j}\frac{\Lambda}{R'_{ij}}\nonumber\\
+&-\sum_{i<j}\frac{\Lambda}{2R'_{ij}}\Big[\frac{\pb'_i\cdot\pb'_j}{\gamma'_i\gamma'_j}+\frac{(\pb'_i\cdot\nb'_{ij})(\pb'_j\cdot\nb'_{ij})}{\gamma'_i\gamma'_j}\Big].
+\label{eq:H_rest}
+\end{align}
+
+\subsection{Why the laboratory-frame expansion fails}
+Equation (\ref{eq:darwin_rest}) has the same form as Eq.~(22) of Ref.~\cite{Thomas2017}. The decisive difference is the expansion parameter. For two electrons that move side by side with $\vb_i=\vb_j=\beta\ez$, the laboratory-frame Darwin interaction gives the repulsive force
+\begin{equation}
+F^\mathrm{D}_\perp=\frac{\Lambda}{d^2}\Big(1-\frac{\beta^2}{2}\Big)\xrightarrow{\beta\to1}\frac{\Lambda}{2d^2},
+\label{eq:F_darwin}
+\end{equation}
+while the exact result follows from the Coulomb force $\Lambda/d^2$ in $\Sr$ and the transformation of the transverse force, $F_\perp=F'_\perp/\gamma$,
+\begin{equation}
+F^\mathrm{exact}_\perp=\frac{\Lambda}{\gamma d^2}.
+\label{eq:F_exact}
+\end{equation}
+The ratio $\gamma(1-\beta^2/2)\simeq\gamma/2$ is the missing magnetic compensation of the Coulomb repulsion. It is not small for $\beta\to1$ because the series in $v/c$ is evaluated at $v/c\simeq1$. In $\Sr$ the same series is evaluated at $v'\ll1$ and the magnetic terms are genuinely small corrections. In this sense the model of Ref.~\cite{Thomas2017} is correct in structure but was applied in the wrong frame. Replacing $\Lambda$ by $\Lambda\gamma_0/2$ in the rest-frame results of Sec.~\ref{sec:equilibrium} reproduces the distances of Ref.~\cite{Thomas2017} (Table~\ref{tab:comparison}).
+
+%=====================================================================
+\section{The equilibrium state as an electrostatic Coulomb cluster}\label{sec:equilibrium}
+%=====================================================================
+For a cold bunch, $\pb'_i=0$, and in the phase-locked, adiabatic limit the Hamiltonian (\ref{eq:H_rest}) reduces to
+\begin{equation}
+H'_0=\sum_i\Big[\frac{K_\perp}{2}r'^2_{\perp,i}+\frac{K_\parallel}{2}z'^2_i\Big]+\sum_{i<j}\frac{\Lambda}{|\rb'_i-\rb'_j|}.
+\label{eq:H0}
+\end{equation}
+This is the classical problem of a one-component Coulomb cluster in an anisotropic harmonic trap \cite{DubinONeil1999}. All relativistic effects are contained in the trap constants $K_\perp$ and $K_\parallel$ and in the back transformation to the laboratory frame. The anisotropy of the trap is
+\begin{equation}
+\frac{\omega'_\perp}{\omega'_\parallel}=\sqrt{\frac{K_\perp}{K_\parallel}}
+\overset{(\ref{eq:mu_comoving})}{=}\gamma_0\sqrt{\frac{1+\beta_0}{2}}\simeq\gamma_0 ,
+\label{eq:anisotropy}
+\end{equation}
+i.e., the bunch is a Coulomb cluster in a strongly prolate trap whose aspect ratio equals the Lorentz factor.
+
+\subsection{Two-particle scaling laws}
+For two electrons side by side, the force balance $K_\perp d'/2=\Lambda/d'^2$ gives
+\begin{equation}
+d'^3=\frac{2\Lambda}{K_\perp}=\frac{8\Lambda}{\gamma_0(1+\beta_0)}\simeq\frac{4\Lambda}{\gamma_0}.
+\label{eq:d_perp}
+\end{equation}
+Because transverse distances are invariant, $d=d'$. This is exactly Eq.~(22) of Ref.~\cite{Reichwein2018}, obtained there from the full Li\'enard--Wiechert fields, and it implies $\Delta r\propto p^{-1/3}\lambda_{pe}^{2/3}$ in physical units.
+
+For two electrons one behind the other, $K_\parallel s'/2=\Lambda/s'^2$, and with the length contraction $s=s'/\gamma_0$,
+\begin{equation}
+s^3=\frac{2\Lambda}{\gamma_0^3K_\parallel}=\frac{2\Lambda}{\gamma_0^3(\mu/2-a_0^2)}.
+\label{eq:s_par}
+\end{equation}
+For the phase-locked case $\mu=1/\gamma_0$ and $a_0\to0$ this gives $s^3=4\Lambda/\gamma_0^2$, which is Eq.~(13) of Ref.~\cite{Reichwein2020a} and implies $\Delta\xi\propto p^{-2/3}\lambda_{pe}^{2/3}$. The rest-frame derivation shows that this result implicitly assumes $V_0=\beta_0$ and a negligible proper acceleration. For $V_0=1$ the distance increases by $(1+\beta_0)^{1/3}\simeq2^{1/3}$, and the Bell term $a_0^2$ increases it further and removes the confinement altogether if Eq.~(\ref{eq:confinement}) is violated.
+
+\subsection{Dependence on the number of electrons: 2D slices}
+The dependence on $N$ could so far only be obtained numerically \cite{Thomas2017,Reichwein2018,Reichwein2020a}. In $\Sr$ it follows from the known continuum solution of a 2D Coulomb cluster in an isotropic harmonic trap \cite{Bedanov1994}. A disk with the surface density
+\begin{equation}
+\sigma(r')=\sigma_0\sqrt{1-r'^2/R^2}
+\label{eq:sigma}
+\end{equation}
+produces inside the disk the potential $\Lambda\pi^2\sigma_0(2R^2-r'^2)/(4R)$, which is quadratic in $r'$. Force balance with the trap $K_\perp r'$ and normalization to $N$ electrons give
+\begin{equation}
+\sigma_0=\frac{2K_\perp R}{\pi^2\Lambda},\qquad R^3=\frac{3\pi\Lambda N}{4K_\perp}.
+\label{eq:disk}
+\end{equation}
+For a locally triangular lattice the nearest-neighbour distance is $a(r')=[2/(\sqrt3\,\sigma(r'))]^{1/2}$, so that
+\begin{equation}
+a\propto\Big(\frac{\Lambda}{K_\perp}\Big)^{1/3}N^{-1/6}\ \Rightarrow\ \Delta r\propto p^{-1/3}\lambda_{pe}^{2/3}N^{-1/6}.
+\label{eq:a_N}
+\end{equation}
+The exponent $-1/6\approx-0.17$ is close to the numerically obtained values $-0.14$ \cite{Reichwein2018} and $-0.15$ \cite{Thomas2017}. The remaining difference is expected for finite $N$, because the outer shells of a finite cluster deviate from the continuum profile (\ref{eq:sigma}).
+
+Table~\ref{tab:comparison} compares the absolute values. Since the mean nearest-neighbour distance obtained from a Delaunay triangulation weights the dense centre and the dilute edge differently, we give the continuum value at the centre and the value averaged over all particles. The published values lie within or close to this interval in all cases. No parameter has been fitted.
+
+\begin{table}[t]
+\caption{Mean nearest-neighbour distance in 2D slices: published values versus the rest-frame continuum model, Eqs.~(\ref{eq:sigma})--(\ref{eq:disk}). The model column gives the central value and the particle average. Published values were read from the figures where necessary and are approximate. The last two rows use the parameters of Ref.~\cite{Thomas2017} ($\lambda_{pe}\approx10.6\,\mu$m, $p=270$\,MeV/$c$, $N=4000$); for the Darwin row $\Lambda$ is replaced by $\Lambda\gamma_0/2$, see Eqs.~(\ref{eq:F_darwin}) and (\ref{eq:F_exact}).}
+\label{tab:comparison}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Parameters & published & model & Ref.\\
+\hline
+125\,MeV/$c$, $N=100$ & $\approx1.7$\,nm & 1.73--2.08\,nm & \cite{Reichwein2018}\\
+125\,MeV/$c$, $N=1000$ & $\approx1.27$\,nm & 1.18--1.41\,nm & \cite{Reichwein2018}\\
+125\,MeV/$c$, $N=4000$ & $\approx1.0$\,nm & 0.94--1.12\,nm & \cite{Reichwein2018}\\
+25\,MeV/$c$, $N=1000$ & $\approx2.15$\,nm & 2.02--2.42\,nm & \cite{Reichwein2018}\\
+500\,MeV/$c$, $N=1000$ & $\approx0.78$\,nm & 0.74--0.89\,nm & \cite{Reichwein2018}\\
+POP params, exact LW & $\approx0.18$\,nm & 0.16--0.19\,nm & \cite{Reichwein2018}\\
+POP params, Darwin & $\approx1.0$\,nm & 1.04--1.24\,nm & \cite{Thomas2017}\\
+POP params, Darwin, diam. & 80\,nm & 84\,nm & \cite{Thomas2017}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Three-dimensional clusters}
+\paragraph{Continuum limit.}
+For $N\to\infty$ the interior of a Coulomb cluster in a harmonic trap has a constant density, which follows from Poisson's equation $\nabla'^2U_\mathrm{ext}=4\pi\Lambda n'$,
+\begin{equation}
+n'=\frac{2K_\perp+K_\parallel}{4\pi\Lambda}\simeq\frac{\gamma_0(1+\beta_0)}{8\pi\Lambda}.
+\label{eq:n_rest}
+\end{equation}
+In the laboratory frame the density is $n=\gamma_0n'$, and in physical units, with $n_p=k_p^2/(4\pi r_e)$,
+\begin{equation}
+n_\mathrm{max}=\gamma_0^2\,\frac{1+\beta_0}{2}\,n_p\simeq\gamma_0^2n_p .
+\label{eq:nmax}
+\end{equation}
+This is the well-known density at which the space-charge force of a relativistic beam, reduced by $1/\gamma^2$, balances the ion-channel focusing. In $\Sr$ it is a direct consequence of Gauss's law and provides a simple consistency check for 3D simulations: the mean density of a crystallized bunch cannot exceed $n_\mathrm{max}$ by more than finite-size fluctuations. For $\lambda_{pe}=100\,\mu$m and $p=100$\,MeV/$c$ one finds $n_\mathrm{max}\approx4\times10^{27}\,\mathrm{m}^{-3}$. The structure shown in Fig.~5 of Ref.~\cite{Reichwein2020a} (20\,000 electrons in $\approx32\,\mathrm{nm}^3$) corresponds to $\approx6\times10^{29}\,\mathrm{m}^{-3}$. Whether this difference of about two orders of magnitude originates from the parameters, from the normalization or from the model should be clarified. Likewise, the transverse distance of $\approx0.05$\,nm given in Fig.~6 of Ref.~\cite{Reichwein2020a} for $p=100$\,MeV/$c$, $N=1000$ and $\lambda_{pe}=100\,\mu$m is about $25$ times smaller than the ESM value for the same parameters (Table~\ref{tab:comparison}).
+
+\paragraph{Structural transitions.}
+The Hamiltonian (\ref{eq:H0}) with a strongly prolate trap is the standard model of linear ion traps and crystalline beams \cite{Schiffer1993,Dubin1993}. For increasing $N$ at fixed anisotropy the ground state changes from a linear chain to a zigzag, to helical and multi-string configurations and finally to nested shells. This is precisely the sequence found numerically in Ref.~\cite{Reichwein2020a}: a central filament, a helix-like structure, and shells. The linear chain is stable as long as $(\omega'_\parallel/\omega'_\perp)^2<\alpha_c(N)$, with the empirical scaling $\alpha_c\approx2.53\,N^{-1.73}$ \cite{Schiffer1993,Enzer2000}. With Eq.~(\ref{eq:anisotropy}) the bunch forms a single filament for
+\begin{equation}
+N<N_c\approx\big(2.53\,\gamma_0^2\big)^{1/1.73}\approx1.7\,\gamma_0^{1.16},
+\label{eq:Nc}
+\end{equation}
+e.g., $N_c\approx55$ for $\gamma_0=20$, $N_c\approx350$ for $\gamma_0=100$ and $N_c\approx2300$ for $\gamma_0=500$. For a linear chain, the minimum distance in the centre scales as $N^{-0.56}$ \cite{Steane1997,James1998}, which provides a reference for the longitudinal $N$-scaling.
+
+%=====================================================================
+\section{Back transformation and dynamics}\label{sec:dynamics}
+%=====================================================================
+\subsection{Static configurations}
+A configuration that is static in $\Sr$ corresponds to a rigidly moving configuration in the laboratory frame. Since all electrons have the same velocity, the positions at a common laboratory time are
+\begin{equation}
+\rb_{\perp,i}=\rb'_{\perp,i},\qquad z_i-\beta_0t=z'_i/\gamma_0 .
+\label{eq:backtrafo}
+\end{equation}
+Transverse structures are therefore identical in both frames, and longitudinal distances are contracted by $\gamma_0$.
+
+\subsection{Initial conditions defined in the laboratory frame}
+If an ensemble is given at a common laboratory time $t=0$, the boost (\ref{eq:boost}) maps the events to different rest-frame times,
+\begin{equation}
+t'_i=-\gamma_0\beta_0z_i=-\beta_0z'_i,
+\label{eq:desync}
+\end{equation}
+i.e., electrons ahead of the centre are mapped into the past of $\Sr$ and electrons behind it into the future. Before the rest-frame equations of motion can be integrated, the ensemble must be synchronized to a common time $t'=0$,
+\begin{equation}
+\rb'_i(0)=\rb'_i(t'_i)-\vb'_it'_i-\frac{1}{2}\frac{\Fb'_i}{m}t'^2_i+\mathcal{O}(t'^3_i).
+\label{eq:sync}
+\end{equation}
+For a static configuration the correction vanishes. For a cold bunch it is of relative order $\epsilon_v\,z'/R'$ and $(\omega'z')^2$, and it can be iterated with the forces of the first pass. The same procedure is used to initialize boosted-frame particle-in-cell simulations \cite{Vay2007}.
+
+\subsection{Equations of motion}
+The equations of motion in $\Sr$ follow from Eq.~(\ref{eq:H_rest}) together with the inertial term of Eq.~(\ref{eq:Kpar}) and the magnetic bubble field (\ref{eq:Eperp_rest}),
+\begin{align}
+\frac{d\pb'_i}{d\tau}=&-K_\perp\rb'_{\perp,i}-K_\parallel z'_i\ez-\vb'_i\times\Bb'^b\nonumber\\
+&-\nabla'_i\sum_{j\neq i}\frac{\Lambda}{R'_{ij}}+\Fb'^\mathrm{D}_i+\mathcal{O}(\kappa),
+\label{eq:eom}
+\end{align}
+where $\Fb'^\mathrm{D}_i$ is the Darwin (magnetic) force derived from the last term of Eq.~(\ref{eq:darwin_rest}). All terms are evaluated at the common rest-frame time; no history of the particles is required. Parameters that change during acceleration, i.e., $\gamma_0(t)$ and $\xi_c(t)$, enter through $K_\perp$, $K_\parallel$ and $a_0$ and are updated adiabatically.
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+\subsection{Unified view of the previous models}
+In the rest frame the three previous approaches correspond to the same electrostatic problem (\ref{eq:H0}). The ESM \cite{Reichwein2018} and the Lorentz-transformed fields of Ref.~\cite{Reichwein2020a} both evaluate the exact field of uniformly moving charges and agree with the rest-frame Coulomb interaction. The Taylor-expanded model of Ref.~\cite{Thomas2017} corresponds to the rest-frame problem with the coupling $\Lambda\gamma_0/2$ instead of $\Lambda$, which explains the ratio $\Delta r_\mathrm{TR}/\Delta r_\mathrm{LW}\simeq(\gamma_0/2)^{1/3}$ of Ref.~\cite{Reichwein2018}. The 2D scaling with $N$ and the transition from filaments to shells follow from the known physics of Coulomb clusters in anisotropic traps.
+
+\subsection{Longitudinal structure}
+The rest-frame analysis shows that the transverse and the longitudinal structure have different status. The transverse trap is static, stiff and independent of $\xi$; the transverse equilibrium is reached within a few betatron periods. The longitudinal confinement depends on the relative motion of bunch and bubble [Eq.~(\ref{eq:mu})], is weakened by the proper acceleration of the bunch [Eq.~(\ref{eq:Kpar})] and requires times of the order of nanoseconds [Eq.~(\ref{eq:periods})]. Longitudinal equilibrium structures such as long filaments can therefore only be expected close to the bubble centre, Eq.~(\ref{eq:confinement}), and after sufficiently long times. In all other cases the longitudinal structure is determined by the dynamics of formation (injection, dephasing, energy chirp) rather than by an energy minimum.
+
+\subsection{Finite emittance: rest-frame coupling parameter}
+In $\Sr$ a finite emittance corresponds to a finite temperature. We define the coupling parameter as the ratio of the Coulomb energy at the Wigner--Seitz radius $a'_\mathrm{ws}=(3/4\pi n')^{1/3}$ to the transverse kinetic energy per degree of freedom,
+\begin{equation}
+\Gamma'=\frac{\Lambda/a'_\mathrm{ws}}{\langle v'^2_\perp\rangle/2}.
+\label{eq:Gamma}
+\end{equation}
+For a one-component plasma, crystallization is expected for $\Gamma'\gtrsim175$ \cite{DubinONeil1999}. With $n'\simeq K_\perp/(2\pi\Lambda)$ from Eq.~(\ref{eq:n_rest}) and Eq.~(\ref{eq:vperp_rest}) this gives the critical rest-frame velocity and normalized emittance
+\begin{equation}
+v'_c=\Big[\frac{2\Lambda}{175\,a'_\mathrm{ws}}\Big]^{1/2},\qquad \varepsilon_{n,c}\simeq v'_c\,\sigma_\perp .
+\label{eq:eps_crit}
+\end{equation}
+For $\lambda_{pe}=100\,\mu$m and $\gamma_0\approx500$ we obtain $a'_\mathrm{ws}\approx1.6$\,nm, $v'_c\approx1.4\times10^{-4}$ and $\theta_c=v'_c/\gamma_0\approx3\times10^{-7}$, i.e., $\varepsilon_{n,c}\approx1.4\times10^{-4}$\,mm\,mrad for $\sigma_\perp=1\,\mu$m. This is about three orders of magnitude below the emittances of present-day low-emittance injection schemes. The estimate should be refined for the anisotropic, finite system, but the order of magnitude indicates that crystallization requires extremely cold bunches.
+
+Two remarks connect this estimate with previous work. First, in the dynamic simulations of Ref.~\cite{Thomas2017} the stability of the crystal was tested over $t=70\,\omega_p^{-1}$, which is only $\approx0.34$ betatron periods [Eq.~(\ref{eq:periods}) with $\gamma_0\approx530$]. Melting may require longer simulation times to become visible. Second, in Ref.~\cite{Reichwein2020b} the finite emittance was included as fixed transverse momenta in a static energy minimization. A rest-frame temperature, in contrast, leads to thermal motion, and the relevant criterion is $\Gamma'$ rather than the static deformation of the minimum.
+
+\subsection{Quantum effects}
+The rest frame also provides the natural setting to assess quantum effects. The relevant quantity is not the laboratory de Broglie wavelength but the zero-point amplitude of the rest-frame lattice vibrations, $u_0=[\hbar/(2m_e\omega')]^{1/2}$, compared with the lattice constant. For the relative mode of two electrons, $\omega'=\sqrt{3K_\perp}\,\omega_p$, and with Eq.~(\ref{eq:d_perp}) one finds the Lindemann-type ratio
+\begin{equation}
+\delta_L^2\equiv\frac{u_0^2}{d'^2}=\frac{(k_p\lambda_C)^{1/3}\gamma_0^{1/6}}{\sqrt6\,(4\alpha)^{2/3}},
+\label{eq:lindemann}
+\end{equation}
+with the reduced Compton wavelength $\lambda_C=\hbar/m_ec$ and the fine-structure constant $\alpha$. The dependence on the parameters is very weak ($\delta_L\propto\gamma_0^{1/12}\lambda_{pe}^{-1/6}$). For $\lambda_{pe}=100\,\mu$m and $\gamma_0=500$ we obtain $\delta_L\approx0.19$, and $\delta_L\approx0.14$ for $\gamma_0=20$. These values are of the same order as the Lindemann criterion for melting, $\delta_L\approx0.1$--$0.15$. Zero-point motion is therefore not negligible for the predicted structures and should be included in a refined treatment, for example by path-integral Monte Carlo simulations of the rest-frame Hamiltonian (\ref{eq:H0}).
+
+\subsection{Limits of the rest-frame approach}
+The rest-frame approach requires $\epsilon_v\ll1$, $\kappa\ll1$ and adiabatic changes of $\gamma_0$ and $\xi_c$. It fails for hot bunches ($\gamma_0\theta\gtrsim1$), for long bunches far away from the bubble centre ($\kappa\gtrsim1$), and in phases of rapid evolution such as injection. In these cases the full retarded interaction, including the particle history, is required. A history-based approach that is valid in these regimes will be discussed separately. In the overlap region both approaches can be compared directly, which provides a quantitative test of the rest-frame approximation.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+We have formulated the problem of the inner structure of relativistic beam loads in the rest frame of the bunch. In this frame the retarded electron--electron interaction reduces to a Coulomb interaction with Darwin corrections that are controlled by the small rest-frame velocities $v'_\perp\simeq\gamma_0\theta$ and $v'_\parallel\simeq\delta$, and by the acceleration parameter $\kappa=a_0R'$. The equilibrium problem becomes a Coulomb cluster in an anisotropic harmonic trap with the aspect ratio $\gamma_0$. Without free parameters this reproduces the transverse and longitudinal two-particle scaling laws and the absolute inter-particle distances of Refs.~\cite{Reichwein2018,Reichwein2020a}, gives the $N$-dependence of 2D slices analytically, explains the results of the Taylor-expanded model \cite{Thomas2017} as an expansion in the wrong frame, and maps the structural sequence filament--helix--shells onto the well-studied phase transitions of ion crystals.
+
+Beyond reproducing known results, the rest-frame formulation leads to new conditions: longitudinal confinement depends on the bubble phase velocity and on the proper acceleration of the bunch, the emittance required for crystallization is set by a rest-frame coupling parameter, and zero-point motion is of the order of the Lindemann criterion. These predictions should be checked numerically, in particular by dynamic simulations of the rest-frame equations of motion (\ref{eq:eom}) over many betatron periods.
+
+\begin{acknowledgments}
+[To be added.]
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Thomas2017} J. Thomas, M. M. G\"unther, and A. Pukhov, Phys. Plasmas \textbf{24}, 013101 (2017).
+\bibitem{Reichwein2018} L. Reichwein, J. Thomas, and A. Pukhov, Phys. Rev. E \textbf{98}, 013201 (2018).
+\bibitem{Reichwein2020a} L. Reichwein, J. Thomas, and A. Pukhov, Laser Part. Beams \textbf{38}, 121 (2020).
+\bibitem{Reichwein2020b} L. Reichwein, J. Thomas, and A. Pukhov, Laser Part. Beams \textbf{38}, 176 (2020).
+\bibitem{Kostyukov2004} I. Kostyukov, A. Pukhov, and S. Kiselev, Phys. Plasmas \textbf{11}, 5256 (2004).
+\bibitem{Landau} L. D. Landau and E. M. Lifshitz, \textit{The Classical Theory of Fields} (Pergamon, Oxford, 1975), \S 65.
+\bibitem{Born1909} M. Born, Ann. Phys. (Leipzig) \textbf{30}, 1 (1909).
+\bibitem{Dewan1959} E. Dewan and M. Beran, Am. J. Phys. \textbf{27}, 517 (1959).
+\bibitem{DubinONeil1999} D. H. E. Dubin and T. M. O'Neil, Rev. Mod. Phys. \textbf{71}, 87 (1999).
+\bibitem{Bedanov1994} V. M. Bedanov and F. M. Peeters, Phys. Rev. B \textbf{49}, 2667 (1994).
+\bibitem{Schiffer1993} J. P. Schiffer, Phys. Rev. Lett. \textbf{70}, 818 (1993).
+\bibitem{Dubin1993} D. H. E. Dubin, Phys. Rev. Lett. \textbf{71}, 2753 (1993).
+\bibitem{Enzer2000} D. G. Enzer \textit{et al.}, Phys. Rev. Lett. \textbf{85}, 2466 (2000).
+\bibitem{Steane1997} A. Steane, Appl. Phys. B \textbf{64}, 623 (1997).
+\bibitem{James1998} D. F. V. James, Appl. Phys. B \textbf{66}, 181 (1998).
+\bibitem{Vay2007} J.-L. Vay, Phys. Rev. Lett. \textbf{98}, 130405 (2007).
+\end{thebibliography}
+
+\end{document}
